@@ -10,8 +10,8 @@ import {
   getDexScreenerTokens,
   getMayaMidgardCacaoPrice,
   getMayaMidgardPools,
-  getMidgardPools,
-  getMidgardRunePrice
+  getThorPools,
+  getThorRunePrice
 } from '@/lib/api'
 
 export type AssetRateMap = Record<string, USwapNumber>
@@ -45,8 +45,8 @@ export const useRates = (identifiers: string[], provider?: ProviderName): { rate
     queryKey: ['thorchain-pool-prices'],
     queryFn: async () => {
       const [pools, runePrice, mayaPools, cacaoPrice] = await Promise.all([
-        getMidgardPools(),
-        getMidgardRunePrice(),
+        getThorPools(),
+        getThorRunePrice(),
         getMayaMidgardPools().catch(() => []),
         getMayaMidgardCacaoPrice().catch(() => NaN)
       ])
