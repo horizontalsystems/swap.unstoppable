@@ -13,7 +13,6 @@ const uSwap = axios.create({
 })
 
 const thornode = axios.create({ baseURL: 'https://gateway.liquify.com/chain/thorchain_api' })
-const midgard = axios.create({ baseURL: 'https://gateway.liquify.com/chain/thorchain_midgard' })
 const mayaMidgard = axios.create({ baseURL: 'https://midgard.mayachain.info' })
 
 /** DexScreener's own chain slugs, for the chains this app looks up prices on. */
@@ -116,12 +115,21 @@ export const getAlchemyTokenBalances = async (address: string, rpcUrl: string): 
   }
 }
 
-export const getMidgardPools = async (): Promise<{ asset: string; assetPriceUSD: string }[]> => {
-  return midgard.get('/v2/pools').then(res => res.data)
+// THORChain USD prices come from THORNode, in TOR (the chain's own USD unit, 1e8). Midgard's pool
+// depths can drift from chain state while it reports itself in sync, which mispriced stablecoins.
+const TOR_DECIMALS = 1e8
+
+export const getThorPools = async (): Promise<{ asset: string; assetPriceUSD: string }[]> => {
+  return thornode.get('/thorchain/pools').then(res =>
+    (res.data as { asset: string; asset_tor_price: string }[]).map(p => ({
+      asset: p.asset,
+      assetPriceUSD: String(Number(p.asset_tor_price) / TOR_DECIMALS)
+    }))
+  )
 }
 
-export const getMidgardRunePrice = async (): Promise<number> => {
-  return midgard.get('/v2/stats').then(res => parseFloat(res.data.runePriceUSD))
+export const getThorRunePrice = async (): Promise<number> => {
+  return thornode.get('/thorchain/network').then(res => Number(res.data.rune_price_in_tor) / TOR_DECIMALS)
 }
 
 export const getMayaMidgardPools = async (): Promise<{ asset: string; assetPriceUSD: string }[]> => {
