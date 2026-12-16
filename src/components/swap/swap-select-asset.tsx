@@ -42,6 +42,8 @@ interface SwapSelectAssetProps {
   onOpenChange: (isOpen: boolean) => void
   selected?: Asset
   onSelectAsset: (asset: Asset) => void
+  // a tab's own asset list (Split, Send) in place of the Swap tab's; it is short, so nothing is hidden behind the search
+  assets?: Asset[]
 }
 
 enum Filter {
@@ -50,13 +52,14 @@ enum Filter {
 
 type FilterChain = Chain | Filter
 
-export const SwapSelectAsset = ({ isOpen, onOpenChange, selected, onSelectAsset }: SwapSelectAssetProps) => {
+export const SwapSelectAsset = ({ isOpen, onOpenChange, selected, onSelectAsset, assets: customAssets }: SwapSelectAssetProps) => {
   const t = useTranslations('swap.selectAsset')
   const isMobile = useIsMobile()
   const [selectedChain, setSelectedChain] = useState<FilterChain>(Filter.All)
   const [searchQuery, setSearchQuery] = useState('')
 
-  const { assets } = useAssets()
+  const { assets: swapAssets } = useAssets()
+  const assets = customAssets ?? swapAssets
 
   const isAssetHalted = (asset: Asset) => {
     return false // mimir[`HALT${asset.ticker}TRADING`] === 1 || mimir['HALTTRADING'] === 1
@@ -98,7 +101,7 @@ export const SwapSelectAsset = ({ isOpen, onOpenChange, selected, onSelectAsset 
 
     const filteredAssets = () => {
       if (!searchQuery) {
-        if (selectedChain === Filter.All) {
+        if (selectedChain === Filter.All && !customAssets) {
           return assets.filter(asset => FEATURED_ASSETS.includes(asset.identifier))
         } else {
           return assets
@@ -147,7 +150,7 @@ export const SwapSelectAsset = ({ isOpen, onOpenChange, selected, onSelectAsset 
 
       return aTickerLower.localeCompare(bTickerLower)
     })
-  }, [chainMap, selectedChain, searchQuery])
+  }, [chainMap, selectedChain, searchQuery, customAssets])
 
   const handleChainSelect = (chain: FilterChain) => {
     setSelectedChain(chain)
@@ -268,10 +271,14 @@ export const SwapSelectAsset = ({ isOpen, onOpenChange, selected, onSelectAsset 
                             </div>
                           </div>
                           {isAssetHalted(asset) ? (
-                            <div className="border-jacob text-jacob rounded-full border px-1.5 text-[10px] font-semibold">{t('currentlyUnavailable')}</div>
+                            <div className="border-jacob text-jacob rounded-full border px-1.5 text-[10px] font-semibold">
+                              {t('currentlyUnavailable')}
+                            </div>
                           ) : (
                             asset.identifier === selected?.identifier && (
-                              <div className={cn('border-gray text-thor-gray rounded-full border px-1.5 py-0.5 text-xs font-medium')}>{t('selected')}</div>
+                              <div className={cn('border-gray text-thor-gray rounded-full border px-1.5 py-0.5 text-xs font-medium')}>
+                                {t('selected')}
+                              </div>
                             )
                           )}
                         </div>

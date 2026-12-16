@@ -11,6 +11,12 @@ export const SwapProvider = ({ provider }: { provider: ProviderName }) => {
     title = 'MayaChain'
   } else if (provider === 'NEAR') {
     title = 'NEAR Intents'
+  } else if ((provider as string) === 'NEAR_CONFIDENTIAL') {
+    title = 'NEAR Intents (Confidential)'
+    icon = 'near'
+  } else if ((provider as string) === 'SWAPUZ_SPLIT') {
+    title = 'Swapuz'
+    icon = 'swapuz'
   } else if (provider === 'ONEINCH') {
     title = '1inch'
     icon = 'oneinch'

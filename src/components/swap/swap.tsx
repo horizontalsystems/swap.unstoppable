@@ -11,6 +11,7 @@ import { SwapError } from '@/components/swap/swap-error'
 import { SwapInputFrom } from '@/components/swap/swap-input-from'
 import { SwapInputTo } from '@/components/swap/swap-input-to'
 import { SwapLimit } from '@/components/swap/swap-limit'
+import { SwapTabs } from '@/components/swap/swap-tabs'
 import { SwapToggleAssets } from '@/components/swap/swap-toggle-assets'
 import { useMemolessAssets } from '@/hooks/use-memoless-assets'
 import { useQuote } from '@/hooks/use-quote'
@@ -23,7 +24,6 @@ import { QR_PROVIDERS, resolvePriceImpact } from '@/lib/swap-helpers'
 import { useIsLimitSwap } from '@/store/limit-swap-store'
 
 export const Swap = () => {
-  const t = useTranslations('swap')
   const te = useTranslations('swap.error')
   const assetFrom = useAssetFrom()
   const selectedAccount = useSelectedAccount()
@@ -49,8 +49,7 @@ export const Swap = () => {
   const memolessError: Error | undefined = useMemo(() => {
     if (selectedAccount || !memolessAsset || !assetFrom) return
     const minAmount = new USwapNumber(10 ** -(memolessAsset.decimals - 5))
-    if (valueFrom.lt(minAmount))
-      return new Error(te('minAmountNoWallet', { amount: minAmount.toSignificant(), ticker: assetFrom.ticker }))
+    if (valueFrom.lt(minAmount)) return new Error(te('minAmountNoWallet', { amount: minAmount.toSignificant(), ticker: assetFrom.ticker }))
   }, [memolessAsset, selectedAccount, valueFrom])
 
   const instantSwapSupported = !!memolessAsset || QR_PROVIDERS.includes(quote?.providers[0] as string)
@@ -63,7 +62,7 @@ export const Swap = () => {
     <div className="flex flex-col items-center justify-center px-4 pt-4 pb-4 md:pb-20">
       <div className="w-full max-w-md">
         <div className="mb-3 flex items-center justify-between">
-          <h1 className="text-leah h-8 text-xl font-semibold">{t('title')}</h1>
+          <SwapTabs mode="swap" />
           <div className="flex items-center gap-4">
             <SwapAddressFrom />
             {/*<SwapSettings />*/}
