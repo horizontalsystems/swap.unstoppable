@@ -80,8 +80,7 @@ export function getUSwap() {
       },
       envs: {
         apiUrl: process.env.NEXT_PUBLIC_USWAP_API_URL,
-        blockchairApiUrl: blockchairProxyUrl(),
-        memolessApiUrl: process.env.NEXT_PUBLIC_MEMOLESS_API
+        blockchairApiUrl: blockchairProxyUrl()
       }
     }
   })

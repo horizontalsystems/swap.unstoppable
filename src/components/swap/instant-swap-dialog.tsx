@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { getChainConfig, USwapNumber } from '@uswap/core'
 import { USwapError } from '@uswap/helpers'
-import { USwapApi } from '@uswap/helpers/api'
 import { LoaderCircle } from 'lucide-react'
 import { Credenza, CredenzaContent } from '@/components/ui/credenza'
 import { InstantSwap } from '@/components/swap/instant-swap'
@@ -12,8 +11,8 @@ import { SwapRecipient } from '@/components/swap/swap-recipient'
 import { ThemeButton } from '@/components/theme-button'
 import { useAmlPrecheck } from '@/hooks/use-aml-precheck'
 import { commitRoute, StaleQuoteError } from '@/lib/api'
-import { useAssetFrom, useAssetTo, useSwap } from '@/hooks/use-swap'
-import { attachmentToTxExtra, getRouteMemo, QR_PROVIDERS } from '@/lib/swap-helpers'
+import { useAssetFrom, useAssetTo } from '@/hooks/use-swap'
+import { attachmentToTxExtra, memolessExpiration } from '@/lib/swap-helpers'
 import { generateId } from '@/lib/utils'
 import { useSetTransaction } from '@/store/transaction-store'
 import { ProviderName, QuoteResponseRoute } from '@/types'
@@ -37,7 +36,6 @@ export const InstantSwapDialog = ({ provider, isOpen, onOpenChange }: InstantSwa
   const tt = useTranslations('swap.toast')
   const assetFrom = useAssetFrom()
   const assetTo = useAssetTo()
-  const { valueFrom } = useSwap()
   const setTransaction = useSetTransaction()
 
   const [quote, setQuote] = useState<QuoteResponseRoute | undefined>(undefined)
@@ -91,9 +89,10 @@ export const InstantSwapDialog = ({ provider, isOpen, onOpenChange }: InstantSwa
     setCreatingChannel(true)
     setError(undefined)
 
-    // commit creates the order; for transfer providers it carries the deposit address the preview didn't have
+    // commit creates the order; it carries the deposit address the preview didn't have (a THORChain swap
+    // comes here through its memoless rail, a transfer provider like the others)
     commitRoute(quote)
-      .then(route => (QR_PROVIDERS.includes(provider) ? openDepositChannel(route) : openMemolessChannel(route)))
+      .then(openDepositChannel)
       .catch(err => {
         if (err instanceof StaleQuoteError) {
           setError(new Error(err.reason === 'rate_changed' ? tt('priceChanged') : tt('quoteExpired')))
@@ -117,67 +116,20 @@ export const InstantSwapDialog = ({ provider, isOpen, onOpenChange }: InstantSwa
 
   const openDepositChannel = (route: QuoteResponseRoute) => {
     const execution = route.execution
-    if (execution?.method !== 'transfer' || !execution.qr) {
+    if (execution?.method !== 'transfer' || !execution.depositAddress) {
       throw new Error(t('errDepositUnavailable'))
     }
 
+    // execution.amount is the order's own: for a memoless deposit its last digits identify the swap, so it
+    // differs slightly from the amount entered and has to be sent exactly
     createChannel(
       route,
-      execution.qr.dataURL,
+      execution.qr?.dataURL ?? '',
       execution.depositAddress,
       execution.amount,
-      route.expiresAt ? route.expiresAt / 1000 : undefined,
+      memolessExpiration(route),
       attachmentToTxExtra(execution.attachment)
     )
-  }
-
-  const openMemolessChannel = (route: QuoteResponseRoute) => {
-    const memo = getRouteMemo(route)
-    if (!memo) {
-      throw new Error(t('errMemoMissing'))
-    }
-
-    return USwapApi.registerMemoless(
-      {
-        asset: assetFrom.identifier,
-        memo,
-        requested_in_asset_amount: valueFrom.toSignificant()
-      },
-      {
-        retry: {
-          maxRetries: 0
-        }
-      }
-    )
-      .then(data => {
-        const suggestedInAssetAmount = data.suggested_in_asset_amount
-        if (!suggestedInAssetAmount) {
-          throw new Error(t('errCalcAmount'))
-        }
-
-        return USwapApi.preflightMemoless({
-          asset: assetFrom.identifier,
-          reference: data.reference,
-          amount: suggestedInAssetAmount
-        }).then(preflight => ({
-          ...preflight,
-          suggested_in_asset_amount: suggestedInAssetAmount
-        }))
-      })
-      .then(preflight => {
-        if (!preflight.data.qr_code_data_url || !preflight.data.inbound_address) {
-          console.log('Failed to preflight request', { preflight })
-          throw new Error(t('errPreflight'))
-        }
-
-        createChannel(
-          route,
-          preflight.data.qr_code_data_url,
-          preflight.data.inbound_address,
-          preflight.suggested_in_asset_amount,
-          preflight.data.seconds_remaining ? new Date().getTime() / 1000 + preflight.data.seconds_remaining : undefined
-        )
-      })
   }
 
   return (

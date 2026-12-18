@@ -107,10 +107,10 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
 
               const showRemainingTime = status === 'pending' && tx.estimatedTime
               const showQrCode = () => {
-                if (!tx.qrCodeData || !tx.addressDeposit) return
+                if (!tx.addressDeposit) return
 
                 const channel: DepositChannel = {
-                  qrCodeData: tx.qrCodeData,
+                  qrCodeData: tx.qrCodeData ?? '',
                   address: tx.addressDeposit,
                   value: tx.amountFrom,
                   expiration: tx.expiration,
@@ -120,7 +120,8 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
                 openDialog(InstantSwapChannelDialog, { assetFrom: tx.assetFrom, assetTo: tx.assetTo, channel: channel })
               }
 
-              const showRQ = tx.qrCodeData && !tx.hash && status !== 'expired'
+              // a deposit order is known by its address: the server cannot encode every chain's deposit as a QR
+              const showRQ = tx.addressDeposit && !tx.hash && status !== 'expired'
               const showLimitSwapActions = selectedAccount && tx.limitSwapMemo && isTxPending(status)
 
               return (

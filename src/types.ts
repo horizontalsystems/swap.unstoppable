@@ -44,6 +44,8 @@ export interface CommitResponse {
   expiresAt?: number
   // only for transfer providers; the others keep the execution from the preview
   execution?: QuoteResponseRoute['execution']
+  // what the order adds to the preview's meta (a memoless registration's expiry)
+  meta?: Record<string, any>
   replayed: boolean
 }
 

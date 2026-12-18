@@ -72,7 +72,9 @@ export const useUrlParams = () => {
     const newPath = pairPath(assetFrom, assetTo)
     const newUrl = `${newPath}${window.location.search}`
     if (window.location.pathname + window.location.search !== newUrl) {
-      window.history.replaceState(window.history.state, '', newUrl)
+      // a null state (not Next's own) makes the router pick the new path up, so usePathname and the tab links
+      // carry the pair now selected, not the one the page was loaded on
+      window.history.replaceState(null, '', newUrl)
     }
   }, [assetFrom, assetTo])
 }

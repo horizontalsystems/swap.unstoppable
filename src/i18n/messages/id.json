@@ -168,9 +168,6 @@
       "memo": "memo",
       "confirming": "Mengonfirmasi",
       "confirm": "Konfirmasi",
-      "errMemoMissing": "Memo tidak ada",
-      "errCalcAmount": "Gagal menghitung jumlah yang disarankan",
-      "errPreflight": "Gagal melakukan permintaan preflight",
       "errDepositUnavailable": "Detail deposit tidak tersedia. Silakan coba lagi."
     },
     "error": {

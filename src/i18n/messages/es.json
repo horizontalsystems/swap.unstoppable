@@ -168,9 +168,6 @@
       "memo": "memo",
       "confirming": "Confirmando",
       "confirm": "Confirmar",
-      "errMemoMissing": "Falta el memo",
-      "errCalcAmount": "No se pudo calcular el importe sugerido",
-      "errPreflight": "No se pudo realizar la solicitud previa",
       "errDepositUnavailable": "Los detalles del depósito no están disponibles. Inténtalo de nuevo."
     },
     "error": {

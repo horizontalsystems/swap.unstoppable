@@ -25,7 +25,7 @@ import { useAccounts, useSelectedAccount } from '@/hooks/use-wallets'
 import { EXTRA_CHAIN_VALIDATORS } from '@/lib/address'
 import { parseApiError, previewSwap } from '@/lib/api'
 import { prepareQuoteForLimitSwap, prepareQuoteForStreaming } from '@/lib/memo-helpers'
-import { QR_PROVIDERS } from '@/lib/swap-helpers'
+import { isMemolessRoute, isThorchainProvider, MEMOLESS_PROVIDER, QR_PROVIDERS } from '@/lib/swap-helpers'
 import { cn, truncate } from '@/lib/utils'
 import { zcashRuleAllows } from '@/lib/zcash'
 import { useIsLimitSwap, useLimitSwapBuyAmount, useLimitSwapExpiry } from '@/store/limit-swap-store'
@@ -142,6 +142,11 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
     const sourceAddress = selectedAccount?.address
     const resolvedRefundAddress = refundRequired ? refundAddress : provider === 'MAYACHAIN' ? undefined : selectedAccount?.address
 
+    // without a wallet there is nothing to attach a memo with: THORChain is paid through its memoless rail,
+    // a plain transfer to a deposit address. A limit order lives in a memo, so it always has a wallet.
+    const isMemoless =
+      !selectedAccount && !isLimitSwap && isThorchainProvider(provider) && isMemolessRoute(quotes.find(q => q.providers[0] === provider))
+
     // previews are free — nothing is created until the user confirms (commit)
     const preview = async () => {
       const route = await previewSwap({
@@ -153,9 +158,9 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
         destinationAddress,
         refundAddress: resolvedRefundAddress,
         slippage: isLimitSwap ? 0 : (slippage ?? 99),
-        provider,
+        provider: isMemoless ? (MEMOLESS_PROVIDER as ProviderName) : provider,
         // the deposit-address flow (no wallet) shows the commit's deposit QR
-        generateQR: !selectedAccount && QR_PROVIDERS.includes(provider) ? true : undefined
+        generateQR: !selectedAccount && (isMemoless || QR_PROVIDERS.includes(provider)) ? true : undefined
       })
 
       // the API doesn't echo the request addresses — the confirm screen and plugins need them
@@ -164,7 +169,7 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
       // For THORChain limit orders, modify the memo to use limit order format
       if (isLimitSwap && (provider === 'THORCHAIN' || provider === 'THORCHAIN_STREAMING')) {
         quote = prepareQuoteForLimitSwap(quote, limitSwapBuyAmount, limitSwapExpiry)
-      } else if (provider === 'THORCHAIN' || provider === 'THORCHAIN_STREAMING') {
+      } else if (!isMemoless && (provider === 'THORCHAIN' || provider === 'THORCHAIN_STREAMING')) {
         quote = prepareQuoteForStreaming(quote, twapMode, customInterval, customQuantity)
       }
 

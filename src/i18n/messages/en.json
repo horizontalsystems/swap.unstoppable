@@ -172,9 +172,6 @@
       "memoId": "memo (type: ID)",
       "confirming": "Confirming",
       "confirm": "Confirm",
-      "errMemoMissing": "Memo is missing",
-      "errCalcAmount": "Failed to calculate suggested amount",
-      "errPreflight": "Failed to preflight request",
       "errDepositUnavailable": "Deposit details are unavailable. Please try again."
     },
     "error": {

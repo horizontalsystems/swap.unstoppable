@@ -280,7 +280,8 @@ export const commitRoute = async (route: QuoteResponseRoute): Promise<QuoteRespo
     // a transfer order's deposit window is the commit's own; the preview's expiresAt only bounds the quote
     expiresAt: commit.execution ? commit.expiresAt : (commit.expiresAt ?? route.expiresAt),
     // routes with a transaction (thorchain_deposit, signed_transaction) keep the preview's — commit does not rebuild it
-    execution: commit.execution ?? route.execution
+    execution: commit.execution ?? route.execution,
+    meta: commit.meta ? ({ ...route.meta, ...commit.meta } as QuoteResponseRoute['meta']) : route.meta
   }
 }
 

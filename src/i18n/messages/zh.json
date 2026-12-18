@@ -168,9 +168,6 @@
       "memo": "备注",
       "confirming": "确认中",
       "confirm": "确认",
-      "errMemoMissing": "备注缺失",
-      "errCalcAmount": "计算建议金额失败",
-      "errPreflight": "预检请求失败",
       "errDepositUnavailable": "无法获取充值信息,请重试。"
     },
     "error": {

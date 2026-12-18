@@ -16,7 +16,7 @@ export const useSyncTransactions = () => {
       refetchIntervalInBackground: false,
       queryFn: () => {
         // a deposit channel without an expiration stays open — keep tracking it
-        if (tx.qrCodeData && !tx.hash && tx.status === 'not_started' && tx.expiration && tx.expiration < new Date().getTime() / 1000) {
+        if (tx.addressDeposit && !tx.hash && tx.status === 'not_started' && tx.expiration && tx.expiration < new Date().getTime() / 1000) {
           setTransactionStatus(tx.uid, 'expired')
           return null
         }

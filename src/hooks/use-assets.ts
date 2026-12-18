@@ -4,6 +4,7 @@ import { Asset } from '@/components/swap/asset'
 import { AppConfig } from '@/config'
 import { getAllTokens, getProviders, getProviderTokens } from '@/lib/api'
 import { fetchRobinhoodTokens } from '@/lib/robinhood/asset-list'
+import { MEMOLESS_PROVIDER } from '@/lib/swap-helpers'
 import { EXCLUDED_STELLAR_PROVIDERS, STELLAR_DEX_PROVIDERS, stellarTokens } from '@/lib/stellar/asset-list'
 import { ProviderName } from '@/types'
 
@@ -20,7 +21,9 @@ const MANUAL_PROVIDERS: ProviderName[] = [
 // disabled by name — /tokens still tags them, so they are stripped off every asset here, which
 // keeps them out of the providers list /rate is asked for. The confidential rails are also caught
 // by the privacy filter below; the names stay as a guard in case /providers omits the field.
-const DISABLED_PROVIDERS = new Set<string>(['NEAR_CONFIDENTIAL', 'NEAR_CONFIDENTIAL_ADVANCED', ...EXCLUDED_STELLAR_PROVIDERS])
+// THORCHAIN_MEMOLESS is THORChain's no-wallet rail, not a route to compare: the form quotes THORCHAIN and the
+// instant swap previews this one in its place (see MEMOLESS_PROVIDER).
+const DISABLED_PROVIDERS = new Set<string>(['NEAR_CONFIDENTIAL', 'NEAR_CONFIDENTIAL_ADVANCED', MEMOLESS_PROVIDER, ...EXCLUDED_STELLAR_PROVIDERS])
 
 // LI.FI also quotes Solana and Tron, but a committed signed_transaction route only carries a target
 // address on EVM (see flattenSwapRoute), so the p2p plugin cannot execute the other chains
