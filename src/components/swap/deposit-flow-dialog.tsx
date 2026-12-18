@@ -193,6 +193,7 @@ export function DepositFlowDialog<P>({
                     zecRule={field.zecRule}
                     value={addresses[field.key] ?? ''}
                     rejected={rejected === field.key}
+                    disabled={busy}
                     onChange={address => {
                       // an edit withdraws the server's verdict on this field — it answers the old address
                       setRejected(prev => (prev === field.key ? undefined : prev))

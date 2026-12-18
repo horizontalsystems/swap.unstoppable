@@ -46,6 +46,8 @@
       "errorSubmitting": "提交交易出錯",
       "submittingTransaction": "正在提交交易",
       "transactionSubmitted": "交易已提交",
+      "quoteExpired": "報價已過期。請查看更新後的報價並再次確認。",
+      "priceChanged": "價格已變動。請查看更新後的報價並再次確認。",
       "zecUnifiedDeposit": "此訂單的充值地址是統一（u1…）Zcash 地址，已連接的錢包無法向其轉帳。請使用即時兌換，並從支援統一地址的錢包支付充值。"
     },
     "confirm": {
@@ -166,6 +168,8 @@
       "sendDescription": "從自我託管錢包向下方地址發送恰好 {amount} {ticker}。",
       "destinationTag": "目標標籤",
       "memo": "備註",
+      "memoText": "memo（類型：Text）",
+      "memoId": "memo（類型：ID）",
       "confirming": "確認中",
       "confirm": "確認",
       "errDepositUnavailable": "無法取得入金資訊,請再試一次。"
@@ -188,6 +192,42 @@
       "invalidPrice": "無效價格",
       "missingConfig": "入口轉接器中缺少配置",
       "insufficientLiquidity": "其中一種底層資產的鏈上流動性不足。請嘗試提高滑點容差。"
+    },
+    "tabs": {
+      "swap": "兌換",
+      "private": "隱私",
+      "split": "拆分",
+      "send": "發送",
+      "splitHint": "一筆存款，支付到兩個地址",
+      "sendHint": "私密傳送到另一個地址",
+      "unavailable": "此功能暫時無法使用，請稍後再試。"
+    },
+    "privateSend": {
+      "send": "發送",
+      "recipientGets": "收款人將收到",
+      "button": "私密傳送",
+      "fee": "服務費",
+      "titleAddresses": "輸入地址",
+      "titleConfirm": "確認私密傳送",
+      "recipientAddress": "輸入收款人地址：",
+      "refundAddress": "輸入退款地址："
+    },
+    "split": {
+      "sell": "賣出",
+      "buy": "買入",
+      "button": "拆分",
+      "share": "第一個地址的份額",
+      "address": "地址 {number}",
+      "addressShare": "輸入地址 {number}（{percent}%）：",
+      "titleAddresses": "輸入地址",
+      "titleConfirm": "確認拆分兌換",
+      "refundAddress": "輸入退款地址："
+    },
+    "deposit": {
+      "serviceFee": "服務費",
+      "providerFee": "供應商費用",
+      "rate": "匯率",
+      "rateFloating": "浮動（預估）"
     }
   },
   "send": {
@@ -268,12 +308,15 @@
     "yesterday": "昨天",
     "onlyCreatorModify": "只有原始兌換建立者才能修改",
     "showQr": "顯示 QR",
+    "depositDetails": "存款詳情",
     "modify": "修改",
     "cancelOrder": "取消訂單",
     "remaining": "剩餘 {time}",
     "loading": "載入中",
+    "notFound": "找不到",
     "status": {
       "not_started": "充值待處理",
+      "signed": "等待確認",
       "pending": "待處理",
       "swapping": "兌換中",
       "action_required": "需要操作",

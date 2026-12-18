@@ -308,6 +308,7 @@
     "yesterday": "Yesterday",
     "onlyCreatorModify": "Only the original swap creator can modify",
     "showQr": "Show QR",
+    "depositDetails": "Deposit Details",
     "modify": "Modify",
     "cancelOrder": "Cancel Order",
     "remaining": "{time} remaining",

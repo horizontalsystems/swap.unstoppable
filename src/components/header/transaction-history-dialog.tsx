@@ -203,7 +203,7 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
                               )}
                             </div>
                             <ThemeButton variant="primarySmallTransparent" onClick={showQrCode}>
-                              {t('showQr')}
+                              {t(tx.qrCodeData ? 'showQr' : 'depositDetails')}
                             </ThemeButton>
                           </div>
                         )}

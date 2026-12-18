@@ -82,6 +82,12 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
   if (quoteAddressRules) addressRulesRef.current = quoteAddressRules
   const addressRules = quoteAddressRules ?? addressRulesRef.current
 
+  // Likewise the rail: a THORChain route quoted without a wallet is its memoless one. Once seen for this
+  // screen it stays, so an emptied `quotes` cannot send the preview to THORChain's own rail, which needs a wallet.
+  const quoteIsMemoless = isMemolessRoute(quotes.find(q => q.providers[0] === provider))
+  const memolessRef = useRef(quoteIsMemoless)
+  if (quoteIsMemoless) memolessRef.current = true
+
   if (!assetFrom || !assetTo) return null
 
   const refundRequired = !selectedAccount && [...QR_PROVIDERS, 'THORCHAIN'].includes(provider)
@@ -144,8 +150,7 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
 
     // without a wallet there is nothing to attach a memo with: THORChain is paid through its memoless rail,
     // a plain transfer to a deposit address. A limit order lives in a memo, so it always has a wallet.
-    const isMemoless =
-      !selectedAccount && !isLimitSwap && isThorchainProvider(provider) && isMemolessRoute(quotes.find(q => q.providers[0] === provider))
+    const isMemoless = !selectedAccount && !isLimitSwap && isThorchainProvider(provider) && memolessRef.current
 
     // previews are free — nothing is created until the user confirms (commit)
     const preview = async () => {
