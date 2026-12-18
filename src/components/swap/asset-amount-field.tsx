@@ -27,6 +27,16 @@ interface AssetAmountFieldProps {
   children?: ReactNode
 }
 
+// the asset of a card: a button that opens the picker, or plain content when the asset is fixed
+const AssetBox = ({ onPick, children }: { onPick?: () => void; children: ReactNode }) =>
+  onPick ? (
+    <button type="button" className="flex cursor-pointer items-center gap-2 text-start" onClick={onPick}>
+      {children}
+    </button>
+  ) : (
+    <div className="flex items-center gap-2">{children}</div>
+  )
+
 // One card of the Split and Send forms: an amount with its fiat value, and the asset it is in.
 // The Swap tab keeps its own inputs (swap-input-from/to), which are tied to its store, balance and limit orders.
 export const AssetAmountField = ({
@@ -67,7 +77,7 @@ export const AssetAmountField = ({
           <div className="text-thor-gray text-sm font-medium">{fiatValue.toCurrency()}</div>
         </div>
         {!hideAsset && (
-          <div className={onPick ? 'flex cursor-pointer items-center gap-2' : 'flex items-center gap-2'} onClick={onPick}>
+          <AssetBox onPick={onPick}>
             <AssetIcon asset={asset} />
             <div className="flex w-18 flex-col items-start">
               <span className="text-leah inline-block w-full truncate text-lg font-semibold">
@@ -78,7 +88,7 @@ export const AssetAmountField = ({
               </span>
             </div>
             {onPick && <Icon name="arrow-s-down" className="text-thor-gray size-5" />}
-          </div>
+          </AssetBox>
         )}
       </div>
 

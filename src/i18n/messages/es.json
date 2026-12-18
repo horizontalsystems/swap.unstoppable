@@ -46,6 +46,8 @@
       "errorSubmitting": "Error al enviar la transacción",
       "submittingTransaction": "Enviando transacción",
       "transactionSubmitted": "Transacción enviada",
+      "quoteExpired": "La cotización expiró. Revisa la cotización actualizada y confirma de nuevo.",
+      "priceChanged": "El precio cambió. Revisa la cotización actualizada y confirma de nuevo.",
       "zecUnifiedDeposit": "La dirección de depósito de esta orden es una dirección Zcash unificada (u1…), a la que la billetera conectada no puede enviar. Usa el intercambio instantáneo y paga el depósito desde una billetera que admita direcciones unificadas."
     },
     "confirm": {
@@ -166,6 +168,8 @@
       "sendDescription": "Envía exactamente {amount} {ticker} a la dirección de abajo desde una billetera de autocustodia.",
       "destinationTag": "etiqueta de destino",
       "memo": "memo",
+      "memoText": "memo (tipo: Text)",
+      "memoId": "memo (tipo: ID)",
       "confirming": "Confirmando",
       "confirm": "Confirmar",
       "errDepositUnavailable": "Los detalles del depósito no están disponibles. Inténtalo de nuevo."
@@ -188,6 +192,42 @@
       "invalidPrice": "Precio no válido",
       "missingConfig": "Falta configuración en el adaptador de entrada",
       "insufficientLiquidity": "Liquidez on-chain insuficiente para uno de los activos subyacentes. Intenta aumentar la tolerancia al deslizamiento."
+    },
+    "tabs": {
+      "swap": "Intercambiar",
+      "private": "Privado",
+      "split": "Dividir",
+      "send": "Enviar",
+      "splitHint": "Un depósito, pagado a dos direcciones",
+      "sendHint": "A otra dirección, de forma privada",
+      "unavailable": "Esta función no está disponible temporalmente. Inténtalo de nuevo más tarde."
+    },
+    "privateSend": {
+      "send": "Enviar",
+      "recipientGets": "El destinatario recibe",
+      "button": "Enviar de forma privada",
+      "fee": "Comisión de servicio",
+      "titleAddresses": "Introduce las direcciones",
+      "titleConfirm": "Confirmar envío privado",
+      "recipientAddress": "Introduce la dirección del destinatario:",
+      "refundAddress": "Introduce la dirección de reembolso:"
+    },
+    "split": {
+      "sell": "Vender",
+      "buy": "Comprar",
+      "button": "Dividir",
+      "share": "Parte de la primera dirección",
+      "address": "Dirección {number}",
+      "addressShare": "Introduce la dirección {number} ({percent}%):",
+      "titleAddresses": "Introduce las direcciones",
+      "titleConfirm": "Confirmar swap dividido",
+      "refundAddress": "Introduce la dirección de reembolso:"
+    },
+    "deposit": {
+      "serviceFee": "Comisión de servicio",
+      "providerFee": "Comisión del proveedor",
+      "rate": "Tipo de cambio",
+      "rateFloating": "Flotante (estimación)"
     }
   },
   "send": {
@@ -268,12 +308,15 @@
     "yesterday": "Ayer",
     "onlyCreatorModify": "Solo el creador original del intercambio puede modificarlo",
     "showQr": "Mostrar QR",
+    "depositDetails": "Detalles del depósito",
     "modify": "Modificar",
     "cancelOrder": "Cancelar orden",
     "remaining": "{time} restante",
     "loading": "cargando",
+    "notFound": "No encontrado",
     "status": {
       "not_started": "Depósito pendiente",
+      "signed": "Esperando confirmación",
       "pending": "Pendiente",
       "swapping": "Intercambiando",
       "action_required": "Acción requerida",

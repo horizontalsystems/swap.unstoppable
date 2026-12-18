@@ -20,10 +20,12 @@ interface AddressFieldProps {
   zecRule?: ZcashAddressRule
   // the server refused this address at preview
   rejected?: boolean
+  // a preview of this address is on its way: an edit now would not reach it
+  disabled?: boolean
 }
 
 // An address input of the Split and Send dialogs, validated for the asset's chain as the user types.
-export const AddressField = ({ label, asset, value, onChange, onValidChange, zecRule, rejected }: AddressFieldProps) => {
+export const AddressField = ({ label, asset, value, onChange, onValidChange, zecRule, rejected, disabled }: AddressFieldProps) => {
   const t = useTranslations('swap.recipient')
   const tc = useTranslations('common')
   const isMobile = useIsMobile()
@@ -61,6 +63,7 @@ export const AddressField = ({ label, asset, value, onChange, onValidChange, zec
           placeholder={t('addressPlaceholder', { chain: chainLabel(asset.chain) })}
           value={value}
           aria-invalid={showInvalid}
+          disabled={disabled}
           onChange={e => onChange(e.target.value.trim())}
           enterKeyHint="done"
           readOnly={isMobile && !editing}
@@ -71,13 +74,14 @@ export const AddressField = ({ label, asset, value, onChange, onValidChange, zec
         />
 
         {value.length ? (
-          <ThemeButton variant="circleSmall" className="absolute end-4 top-1/2 -translate-y-1/2" onClick={() => onChange('')}>
+          <ThemeButton variant="circleSmall" className="absolute end-4 top-1/2 -translate-y-1/2" onClick={() => onChange('')} disabled={disabled}>
             <Icon name="trash" />
           </ThemeButton>
         ) : (
           <ThemeButton
             variant="secondarySmall"
             className="absolute end-4 top-1/2 hidden -translate-y-1/2 md:block"
+            disabled={disabled}
             onClick={() => navigator.clipboard.readText().then(text => onChange(text.trim()))}
           >
             {tc('paste')}

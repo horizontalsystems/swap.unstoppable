@@ -46,6 +46,8 @@
       "errorSubmitting": "İşlem Gönderilirken Hata",
       "submittingTransaction": "İşlem Gönderiliyor",
       "transactionSubmitted": "İşlem gönderildi",
+      "quoteExpired": "Teklifin süresi doldu. Güncellenen teklifi inceleyip tekrar onaylayın.",
+      "priceChanged": "Fiyat değişti. Güncellenen teklifi inceleyip tekrar onaylayın.",
       "zecUnifiedDeposit": "Bu emrin yatırma adresi, bağlı cüzdanın gönderim yapamadığı birleşik (u1…) bir Zcash adresidir. Anında takası kullanın ve yatırmayı birleşik adresleri destekleyen bir cüzdandan yapın."
     },
     "confirm": {
@@ -166,6 +168,8 @@
       "sendDescription": "Aşağıdaki adrese saklamasız bir cüzdandan tam olarak {amount} {ticker} gönderin.",
       "destinationTag": "hedef etiketi",
       "memo": "memo",
+      "memoText": "memo (tür: Text)",
+      "memoId": "memo (tür: ID)",
       "confirming": "Onaylanıyor",
       "confirm": "Onayla",
       "errDepositUnavailable": "Yatırma bilgileri alınamadı. Lütfen tekrar deneyin."
@@ -188,6 +192,42 @@
       "invalidPrice": "Geçersiz Fiyat",
       "missingConfig": "Entry Adapter'da Yapılandırma Eksik",
       "insufficientLiquidity": "Temel varlıklardan biri için zincir üzerinde yetersiz likidite. Kayma toleransını artırmayı deneyin."
+    },
+    "tabs": {
+      "swap": "Takas",
+      "private": "Gizli",
+      "split": "Böl",
+      "send": "Gönder",
+      "splitHint": "Tek yatırma, iki adrese ödeme",
+      "sendHint": "Başka bir adrese, gizli olarak",
+      "unavailable": "Bu özellik geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin."
+    },
+    "privateSend": {
+      "send": "Gönder",
+      "recipientGets": "Alıcının alacağı",
+      "button": "Gizli Gönder",
+      "fee": "Hizmet ücreti",
+      "titleAddresses": "Adresleri Girin",
+      "titleConfirm": "Gizli Gönderimi Onayla",
+      "recipientAddress": "Alıcı adresini girin:",
+      "refundAddress": "İade adresini girin:"
+    },
+    "split": {
+      "sell": "Sat",
+      "buy": "Al",
+      "button": "Böl",
+      "share": "İlk adresin payı",
+      "address": "Adres {number}",
+      "addressShare": "{number}. adresi girin (%{percent}):",
+      "titleAddresses": "Adresleri Girin",
+      "titleConfirm": "Bölünmüş Takası Onayla",
+      "refundAddress": "İade adresini girin:"
+    },
+    "deposit": {
+      "serviceFee": "Hizmet Ücreti",
+      "providerFee": "Sağlayıcı Ücreti",
+      "rate": "Kur",
+      "rateFloating": "Değişken (tahmini)"
     }
   },
   "send": {
@@ -268,12 +308,15 @@
     "yesterday": "Dün",
     "onlyCreatorModify": "Yalnızca takası oluşturan kişi değişiklik yapabilir",
     "showQr": "QR Göster",
+    "depositDetails": "Yatırma Detayları",
     "modify": "Değiştir",
     "cancelOrder": "Emri İptal Et",
     "remaining": "{time} kaldı",
     "loading": "yükleniyor",
+    "notFound": "Bulunamadı",
     "status": {
       "not_started": "Yatırma Bekleniyor",
+      "signed": "Onay Bekleniyor",
       "pending": "Beklemede",
       "swapping": "Takas Ediliyor",
       "action_required": "İşlem Gerekli",

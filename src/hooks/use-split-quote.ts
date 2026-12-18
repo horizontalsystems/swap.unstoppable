@@ -33,8 +33,7 @@ export const useSplitQuote = () => {
       return routes[0] ?? null
     },
     enabled,
-    retry: false,
-    refetchOnMount: false
+    retry: false
   })
 
   const loading = isLoading || isRefetching

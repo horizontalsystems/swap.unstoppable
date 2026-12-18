@@ -46,6 +46,8 @@
       "errorSubmitting": "خطا در ارسال تراکنش",
       "submittingTransaction": "در حال ارسال تراکنش",
       "transactionSubmitted": "تراکنش ارسال شد",
+      "quoteExpired": "مهلت قیمت پیشنهادی تمام شد. قیمت به‌روزشده را بررسی و دوباره تأیید کنید.",
+      "priceChanged": "قیمت تغییر کرد. قیمت به‌روزشده را بررسی و دوباره تأیید کنید.",
       "zecUnifiedDeposit": "آدرس واریز این سفارش یک آدرس یکپارچهٔ Zcash (u1…) است که کیف پول متصل نمی‌تواند به آن ارسال کند. از تبادل آنی استفاده کنید و واریز را از کیف پولی انجام دهید که از آدرس‌های یکپارچه پشتیبانی می‌کند."
     },
     "confirm": {
@@ -166,6 +168,8 @@
       "sendDescription": "دقیقاً {amount} {ticker} را به آدرس زیر از یک کیف پول خودنگه‌دار ارسال کنید.",
       "destinationTag": "برچسب مقصد",
       "memo": "یادداشت",
+      "memoText": "memo (نوع: Text)",
+      "memoId": "memo (نوع: ID)",
       "confirming": "در حال تأیید",
       "confirm": "تأیید",
       "errDepositUnavailable": "جزئیات واریز در دسترس نیست. لطفاً دوباره تلاش کنید."
@@ -188,6 +192,42 @@
       "invalidPrice": "قیمت نامعتبر",
       "missingConfig": "پیکربندی در آداپتور ورودی موجود نیست",
       "insufficientLiquidity": "نقدینگی روی‌زنجیره برای یکی از دارایی‌های پایه ناکافی است. تحمل لغزش قیمت را افزایش دهید."
+    },
+    "tabs": {
+      "swap": "تبادل",
+      "private": "خصوصی",
+      "split": "تقسیم",
+      "send": "ارسال",
+      "splitHint": "یک واریز، پرداخت به دو آدرس",
+      "sendHint": "به آدرسی دیگر، به‌صورت خصوصی",
+      "unavailable": "این قابلیت موقتاً در دسترس نیست. لطفاً بعداً دوباره تلاش کنید."
+    },
+    "privateSend": {
+      "send": "ارسال",
+      "recipientGets": "گیرنده دریافت می‌کند",
+      "button": "ارسال خصوصی",
+      "fee": "کارمزد سرویس",
+      "titleAddresses": "آدرس‌ها را وارد کنید",
+      "titleConfirm": "تأیید ارسال خصوصی",
+      "recipientAddress": "آدرس گیرنده را وارد کنید:",
+      "refundAddress": "آدرس بازپرداخت را وارد کنید:"
+    },
+    "split": {
+      "sell": "فروش",
+      "buy": "خرید",
+      "button": "تقسیم",
+      "share": "سهم آدرس اول",
+      "address": "آدرس {number}",
+      "addressShare": "آدرس {number} را وارد کنید ({percent}%):",
+      "titleAddresses": "آدرس‌ها را وارد کنید",
+      "titleConfirm": "تأیید مبادلهٔ تقسیمی",
+      "refundAddress": "آدرس بازپرداخت را وارد کنید:"
+    },
+    "deposit": {
+      "serviceFee": "کارمزد سرویس",
+      "providerFee": "کارمزد ارائه‌دهنده",
+      "rate": "نرخ",
+      "rateFloating": "شناور (تخمینی)"
     }
   },
   "send": {
@@ -268,12 +308,15 @@
     "yesterday": "دیروز",
     "onlyCreatorModify": "تنها سازنده اصلی تبادل می‌تواند ویرایش کند",
     "showQr": "نمایش QR",
+    "depositDetails": "جزئیات واریز",
     "modify": "ویرایش",
     "cancelOrder": "لغو سفارش",
     "remaining": "{time} باقی‌مانده",
     "loading": "در حال بارگذاری",
+    "notFound": "یافت نشد",
     "status": {
       "not_started": "واریز در انتظار",
+      "signed": "در انتظار تأیید",
       "pending": "در انتظار",
       "swapping": "در حال تبادل",
       "action_required": "نیاز به اقدام",

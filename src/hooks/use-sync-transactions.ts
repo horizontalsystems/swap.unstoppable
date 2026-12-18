@@ -15,15 +15,16 @@ export const useSyncTransactions = () => {
       refetchInterval: 5_000,
       refetchIntervalInBackground: false,
       queryFn: () => {
-        // a deposit channel without an expiration stays open — keep tracking it
-        if (tx.addressDeposit && !tx.hash && tx.status === 'not_started' && tx.expiration && tx.expiration < new Date().getTime() / 1000) {
-          setTransactionStatus(tx.uid, 'expired')
-          return null
-        }
+        // A deposit order past its deadline with no deposit seen here. That is not proof none was made (the
+        // history may be opened only afterwards), so the order is expired only once the server has seen none
+        // either. A deposit channel without an expiration stays open — keep tracking it.
+        const pastDeadline =
+          !!tx.addressDeposit && !tx.hash && tx.status === 'not_started' && !!tx.expiration && tx.expiration < new Date().getTime() / 1000
 
         // pre-v2 records have no uuid and can no longer be tracked
         if (!tx.uuid && !tx.splitUuid) {
-          setTransactionDetails(tx.uid, { status: 'unknown' })
+          if (pastDeadline) setTransactionStatus(tx.uid, 'expired')
+          else setTransactionDetails(tx.uid, { status: 'unknown' })
           return null
         }
 
@@ -33,6 +34,11 @@ export const useSyncTransactions = () => {
 
         return track
           .then(data => {
+            if (pastDeadline && (data.status === 'not_started' || data.status === 'unknown')) {
+              setTransactionStatus(tx.uid, 'expired')
+              return null
+            }
+
             setTransactionDetails(tx.uid, data)
             return data
           })

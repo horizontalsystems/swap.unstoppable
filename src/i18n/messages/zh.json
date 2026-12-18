@@ -46,6 +46,8 @@
       "errorSubmitting": "提交交易出错",
       "submittingTransaction": "正在提交交易",
       "transactionSubmitted": "交易已提交",
+      "quoteExpired": "报价已过期。请查看更新后的报价并再次确认。",
+      "priceChanged": "价格已变动。请查看更新后的报价并再次确认。",
       "zecUnifiedDeposit": "此订单的充值地址是统一（u1…）Zcash 地址，已连接的钱包无法向其转账。请使用即时兑换，并从支持统一地址的钱包支付充值。"
     },
     "confirm": {
@@ -166,6 +168,8 @@
       "sendDescription": "从自托管钱包向下方地址发送恰好 {amount} {ticker}。",
       "destinationTag": "目标标签",
       "memo": "备注",
+      "memoText": "memo（类型：Text）",
+      "memoId": "memo（类型：ID）",
       "confirming": "确认中",
       "confirm": "确认",
       "errDepositUnavailable": "无法获取充值信息,请重试。"
@@ -188,6 +192,42 @@
       "invalidPrice": "无效价格",
       "missingConfig": "入口适配器中缺少配置",
       "insufficientLiquidity": "其中一种底层资产的链上流动性不足。请尝试提高滑点容差。"
+    },
+    "tabs": {
+      "swap": "兑换",
+      "private": "隐私",
+      "split": "拆分",
+      "send": "发送",
+      "splitHint": "一笔存款，支付到两个地址",
+      "sendHint": "私密发送到另一个地址",
+      "unavailable": "此功能暂时不可用，请稍后再试。"
+    },
+    "privateSend": {
+      "send": "发送",
+      "recipientGets": "收款人将收到",
+      "button": "私密发送",
+      "fee": "服务费",
+      "titleAddresses": "输入地址",
+      "titleConfirm": "确认私密发送",
+      "recipientAddress": "输入收款人地址：",
+      "refundAddress": "输入退款地址："
+    },
+    "split": {
+      "sell": "卖出",
+      "buy": "买入",
+      "button": "拆分",
+      "share": "第一个地址的份额",
+      "address": "地址 {number}",
+      "addressShare": "输入地址 {number}（{percent}%）：",
+      "titleAddresses": "输入地址",
+      "titleConfirm": "确认拆分兑换",
+      "refundAddress": "输入退款地址："
+    },
+    "deposit": {
+      "serviceFee": "服务费",
+      "providerFee": "提供商费用",
+      "rate": "汇率",
+      "rateFloating": "浮动（预估）"
     }
   },
   "send": {
@@ -268,12 +308,15 @@
     "yesterday": "昨天",
     "onlyCreatorModify": "只有原始兑换创建者才能修改",
     "showQr": "显示 QR",
+    "depositDetails": "存款详情",
     "modify": "修改",
     "cancelOrder": "取消订单",
     "remaining": "剩余 {time}",
     "loading": "加载中",
+    "notFound": "未找到",
     "status": {
       "not_started": "充值待处理",
+      "signed": "等待确认",
       "pending": "待处理",
       "swapping": "兑换中",
       "action_required": "需要操作",
