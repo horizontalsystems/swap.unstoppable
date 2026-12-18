@@ -1,6 +1,6 @@
 import { useQueries } from '@tanstack/react-query'
 import { AxiosError } from 'axios'
-import { getTrack } from '@/lib/api'
+import { getSplitTrack, getTrack } from '@/lib/api'
 import { isTxPending, isTxTerminal, usePendingTransactions, useSetTransactionDetails, useSetTransactionStatus } from '@/store/transaction-store'
 
 export const useSyncTransactions = () => {
@@ -16,18 +16,22 @@ export const useSyncTransactions = () => {
       refetchIntervalInBackground: false,
       queryFn: () => {
         // a deposit channel without an expiration stays open — keep tracking it
-        if (tx.qrCodeData && !tx.hash && tx.status === 'not_started' && tx.expiration && tx.expiration < new Date().getTime() / 1000) {
+        if (tx.addressDeposit && !tx.hash && tx.status === 'not_started' && tx.expiration && tx.expiration < new Date().getTime() / 1000) {
           setTransactionStatus(tx.uid, 'expired')
           return null
         }
 
         // pre-v2 records have no uuid and can no longer be tracked
-        if (!tx.uuid) {
+        if (!tx.uuid && !tx.splitUuid) {
           setTransactionDetails(tx.uid, { status: 'unknown' })
           return null
         }
 
-        return getTrack({ uuid: tx.uuid, inboundTxHash: tx.hash })
+        const track = tx.splitUuid
+          ? getSplitTrack({ splitUuid: tx.splitUuid, inboundTxHash: tx.hash })
+          : getTrack({ uuid: tx.uuid!, inboundTxHash: tx.hash })
+
+        return track
           .then(data => {
             setTransactionDetails(tx.uid, data)
             return data

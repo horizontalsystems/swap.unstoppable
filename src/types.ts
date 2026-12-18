@@ -44,6 +44,51 @@ export interface CommitResponse {
   expiresAt?: number
   // only for transfer providers; the others keep the execution from the preview
   execution?: QuoteResponseRoute['execution']
+  // what the order adds to the preview's meta (a memoless registration's expiry)
+  meta?: Record<string, any>
+  replayed: boolean
+}
+
+// one output of a split swap: its share of the deposit and what it pays out
+export interface SplitOutput {
+  // position in the request; stable through commit and track
+  index: number
+  // each output's own swap uuid — commit only
+  uuid?: string
+  buyAsset: string
+  // preview and commit only
+  destinationAddress?: string
+  // this output's share of the deposit, in the sell asset
+  sellAmount: string
+  expectedBuyAmount: string
+  // always null today: split rates are floating
+  minBuyAmount?: string | null
+  estimatedTime?: QuoteResponseRoute['estimatedTime']
+}
+
+// a split swap's route (/split/rate, /split/preview): one deposit fanned out to several outputs
+export interface SplitRoute {
+  providers: ProviderName[]
+  sellAsset: string
+  sellAmount: string
+  outputs: SplitOutput[]
+  fees: QuoteResponseRoute['fees']
+  estimatedTime?: QuoteResponseRoute['estimatedTime']
+  // preview only
+  previewToken?: string
+  // commit only: the handle of the split as a whole, and the one transfer that funds every output
+  splitUuid?: string
+  execution?: QuoteResponseRoute['execution']
+  expiresAt?: number
+}
+
+export interface SplitCommitResponse {
+  status: 'ok'
+  splitUuid: string
+  sellAmount: string
+  execution: QuoteResponseRoute['execution']
+  expiresAt?: number
+  outputs: SplitOutput[]
   replayed: boolean
 }
 

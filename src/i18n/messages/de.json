@@ -168,9 +168,6 @@
       "memo": "Memo",
       "confirming": "Wird bestätigt",
       "confirm": "Bestätigen",
-      "errMemoMissing": "Memo fehlt",
-      "errCalcAmount": "Vorgeschlagener Betrag konnte nicht berechnet werden",
-      "errPreflight": "Preflight-Anfrage fehlgeschlagen",
       "errDepositUnavailable": "Einzahlungsdetails sind nicht verfügbar. Bitte versuche es erneut."
     },
     "error": {

@@ -14,12 +14,14 @@ import {
 } from '@uswap/core'
 import { estimateTransactionFee } from '@uswap/toolboxes/cosmos'
 import { getProvider } from '@uswap/toolboxes/evm'
+import { Asset } from '@/components/swap/asset'
 import { useAssetFrom } from '@/hooks/use-swap'
 import { useWallets } from '@/hooks/use-wallets'
 import { getAssetBalance } from '@/lib/api'
 import { isRobinhoodChain } from '@/lib/robinhood/asset-list'
 import { getRobinhoodBalance } from '@/lib/robinhood/balance'
 import { getUSwap } from '@/lib/wallets'
+import { WalletAccount } from '@/store/wallets-store'
 
 type UseBalance = {
   balance?: {
@@ -31,10 +33,14 @@ type UseBalance = {
   error: Error | null
 }
 
-export const useBalance = (): UseBalance => {
+// Without a source: the Swap tab's sell asset in the selected account. The Split and Send tabs pass their own
+// asset and the account connected on its chain, as they do not touch the Swap tab's selection.
+export const useBalance = (source?: { asset?: Asset; account?: WalletAccount | null }): UseBalance => {
   const uSwap = getUSwap()
-  const assetFrom = useAssetFrom()
-  const { selected } = useWallets()
+  const swapAssetFrom = useAssetFrom()
+  const { selected: swapSelected } = useWallets()
+  const assetFrom = source ? source.asset : swapAssetFrom
+  const selected = source ? source.account : swapSelected
   const queryClient = useQueryClient()
 
   const {
@@ -43,7 +49,7 @@ export const useBalance = (): UseBalance => {
     isLoading,
     error
   } = useQuery({
-    queryKey: ['balance', assetFrom?.identifier, selected?.provider],
+    queryKey: ['balance', assetFrom?.identifier, selected?.provider, selected?.address],
     queryFn: async () => {
       if (!selected || !assetFrom) {
         return null

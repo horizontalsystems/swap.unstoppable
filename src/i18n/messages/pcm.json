@@ -168,9 +168,6 @@
       "memo": "memo",
       "confirming": "Dey Confirm",
       "confirm": "Confirm",
-      "errMemoMissing": "Memo no dey",
-      "errCalcAmount": "E no fit calculate di suggested amount",
-      "errPreflight": "E no fit preflight request",
       "errDepositUnavailable": "Deposit details no dey available. Abeg try again."
     },
     "error": {

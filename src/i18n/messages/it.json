@@ -168,9 +168,6 @@
       "memo": "memo",
       "confirming": "Conferma in corso",
       "confirm": "Conferma",
-      "errMemoMissing": "Memo mancante",
-      "errCalcAmount": "Impossibile calcolare l'importo suggerito",
-      "errPreflight": "Impossibile eseguire la richiesta di pre-verifica",
       "errDepositUnavailable": "I dettagli del deposito non sono disponibili. Riprova."
     },
     "error": {

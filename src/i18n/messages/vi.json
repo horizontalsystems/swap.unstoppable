@@ -168,9 +168,6 @@
       "memo": "memo",
       "confirming": "Đang xác nhận",
       "confirm": "Xác nhận",
-      "errMemoMissing": "Thiếu memo",
-      "errCalcAmount": "Không thể tính số lượng đề xuất",
-      "errPreflight": "Không thể thực hiện yêu cầu kiểm tra trước",
       "errDepositUnavailable": "Không có thông tin nạp tiền. Vui lòng thử lại."
     },
     "error": {

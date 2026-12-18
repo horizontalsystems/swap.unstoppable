@@ -168,9 +168,6 @@
       "memo": "備註",
       "confirming": "確認中",
       "confirm": "確認",
-      "errMemoMissing": "備註缺失",
-      "errCalcAmount": "計算建議金額失敗",
-      "errPreflight": "預檢請求失敗",
       "errDepositUnavailable": "無法取得入金資訊,請再試一次。"
     },
     "error": {

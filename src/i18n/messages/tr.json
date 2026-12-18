@@ -168,9 +168,6 @@
       "memo": "memo",
       "confirming": "Onaylanıyor",
       "confirm": "Onayla",
-      "errMemoMissing": "Memo eksik",
-      "errCalcAmount": "Önerilen tutar hesaplanamadı",
-      "errPreflight": "Ön kontrol isteği başarısız oldu",
       "errDepositUnavailable": "Yatırma bilgileri alınamadı. Lütfen tekrar deneyin."
     },
     "error": {

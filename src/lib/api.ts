@@ -1,7 +1,8 @@
 import axios, { AxiosError } from 'axios'
 import { AssetValue, Chain, getChainConfig } from '@uswap/core'
 import { BalanceResponse, QuoteRequest, QuoteResponse, SwapRequest, USwapApi } from '@uswap/helpers/api'
-import { AmlCheckResponse, CommitResponse, Provider, ProviderName, QuoteResponseRoute, TrackResponse } from '@/types'
+import { AmlCheckResponse, CommitResponse, Provider, ProviderName, QuoteResponseRoute, SplitCommitResponse, SplitRoute, TrackResponse } from '@/types'
+import { SplitOutputRequest } from '@/lib/swap-modes'
 import { normalizeThorBankDenom } from '@/lib/swap-helpers'
 import { toAggregatorIdentifier } from '@/lib/robinhood/asset-list'
 
@@ -245,10 +246,10 @@ const COMMIT_RETRY_DELAY = 1500
 
 // Creates the order — the only call with side effects. A previewToken commits at most once (a resend replays the
 // first answer), so a double tap (in_progress) or an internal failure is retried with the same token, never a new preview.
-export const commitSwap = async (previewToken: string, inboundTxHash?: string): Promise<CommitResponse> => {
+const commitPreview = async <T>(endpoint: '/commit' | '/split/commit', previewToken: string, inboundTxHash?: string): Promise<T> => {
   for (let attempt = 1; ; attempt++) {
     try {
-      return await uSwap.post('/commit', { previewToken, inboundTxHash }).then(res => res.data as CommitResponse)
+      return await uSwap.post(endpoint, { previewToken, inboundTxHash }).then(res => res.data as T)
     } catch (error) {
       const response = error instanceof AxiosError ? error.response : undefined
       const status = response?.data?.status
@@ -261,6 +262,9 @@ export const commitSwap = async (previewToken: string, inboundTxHash?: string): 
     }
   }
 }
+
+export const commitSwap = (previewToken: string, inboundTxHash?: string): Promise<CommitResponse> =>
+  commitPreview<CommitResponse>('/commit', previewToken, inboundTxHash)
 
 // commits a previewed route and returns it with the order's uuid, amounts and (transfer providers) deposit execution
 export const commitRoute = async (route: QuoteResponseRoute): Promise<QuoteResponseRoute> => {
@@ -276,7 +280,8 @@ export const commitRoute = async (route: QuoteResponseRoute): Promise<QuoteRespo
     // a transfer order's deposit window is the commit's own; the preview's expiresAt only bounds the quote
     expiresAt: commit.execution ? commit.expiresAt : (commit.expiresAt ?? route.expiresAt),
     // routes with a transaction (thorchain_deposit, signed_transaction) keep the preview's — commit does not rebuild it
-    execution: commit.execution ?? route.execution
+    execution: commit.execution ?? route.execution,
+    meta: commit.meta ? ({ ...route.meta, ...commit.meta } as QuoteResponseRoute['meta']) : route.meta
   }
 }
 
@@ -293,6 +298,52 @@ export const getTrack = async (data: { uuid: string; inboundTxHash?: string }): 
 // output's legs tagged meta.outputIndex; the status is the least-finished output's
 export const getSplitTrack = async (data: { splitUuid: string; inboundTxHash?: string }): Promise<TrackResponse> => {
   return uSwap.post('/split/track', data).then(res => res.data)
+}
+
+export interface SplitRequest {
+  sellAsset: string
+  sellAmount: string
+  // shares are percents of the deposit, summing to 100
+  amountType: 'percent'
+  slippage: number
+  outputs: SplitOutputRequest[]
+}
+
+const splitForAggregator = <T extends SplitRequest>(json: T): T => ({
+  ...json,
+  sellAsset: toAggregatorIdentifier(json.sellAsset),
+  outputs: json.outputs.map(output => ({ ...output, buyAsset: toAggregatorIdentifier(output.buyAsset) }))
+})
+
+// read-only, like /rate; only providers that serve split swaps answer
+export const getSplitRate = async (json: SplitRequest & { providers: string[] }, signal?: AbortSignal): Promise<SplitRoute[]> => {
+  return uSwap.post('/split/rate', splitForAggregator(json), { signal }).then(res => {
+    const routes: SplitRoute[] = res.data.routes ?? []
+    // every provider declined: the reason (e.g. a share below the minimum) arrives only as its error text
+    const declined = res.data.providerErrors?.[0]
+    if (!routes.length && declined) throw new Error(declined.message || declined.error)
+    return routes
+  })
+}
+
+// no side effects and never an execution: the deposit address exists only once the order does
+export const previewSplit = async (json: SplitRequest & { provider: string; refundAddress: string; generateQR?: boolean }): Promise<SplitRoute> => {
+  return uSwap.post('/split/preview', splitForAggregator(json)).then(res => res.data as SplitRoute)
+}
+
+// commits a previewed split and returns it with the splitUuid, each output's uuid and the one deposit execution
+export const commitSplitRoute = async (route: SplitRoute): Promise<SplitRoute> => {
+  if (!route.previewToken) throw new StaleQuoteError('refresh_required')
+
+  const commit = await commitPreview<SplitCommitResponse>('/split/commit', route.previewToken)
+  return {
+    ...route,
+    splitUuid: commit.splitUuid,
+    sellAmount: commit.sellAmount,
+    outputs: commit.outputs,
+    execution: commit.execution,
+    expiresAt: commit.expiresAt
+  }
 }
 
 export const parseApiError = (error: unknown): Error => {

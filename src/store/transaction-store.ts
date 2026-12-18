@@ -11,6 +11,8 @@ export interface Transaction {
   provider: ProviderName
   // the /commit uuid used for tracking; absent on pre-v2 records
   uuid?: string
+  // a split swap is tracked as a whole by its splitUuid instead (addressTo lists every destination, comma-separated)
+  splitUuid?: string
   chainId: string
   hash?: string
   timestamp: Date
@@ -71,8 +73,9 @@ export const transactionStore = create<TransactionStore>()(
               }
 
               if (data.status === 'completed') {
-                tx.amountFrom = data.fromAmount ?? tx.amountFrom
-                tx.amountTo = data.toAmount ?? tx.amountTo
+                tx.amountFrom = data.fromAmount || tx.amountFrom
+                // a split answers '' until every payout is known
+                tx.amountTo = data.toAmount || tx.amountTo
               }
 
               return tx

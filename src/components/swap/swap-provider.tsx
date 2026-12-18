@@ -7,10 +7,20 @@ export const SwapProvider = ({ provider }: { provider: ProviderName }) => {
 
   if (provider === 'THORCHAIN' || provider === 'THORCHAIN_STREAMING') {
     title = 'THORChain'
+  } else if ((provider as string) === 'THORCHAIN_MEMOLESS') {
+    // THORChain's no-wallet rail (see MEMOLESS_PROVIDER): the same provider to the user
+    title = 'THORChain'
+    icon = 'THORCHAIN'
   } else if (provider === 'MAYACHAIN' || provider === 'MAYACHAIN_STREAMING') {
     title = 'MayaChain'
   } else if (provider === 'NEAR') {
     title = 'NEAR Intents'
+  } else if ((provider as string) === 'NEAR_CONFIDENTIAL') {
+    title = 'NEAR Intents (Confidential)'
+    icon = 'near'
+  } else if ((provider as string) === 'SWAPUZ_SPLIT') {
+    title = 'Swapuz'
+    icon = 'swapuz'
   } else if (provider === 'ONEINCH') {
     title = '1inch'
     icon = 'oneinch'

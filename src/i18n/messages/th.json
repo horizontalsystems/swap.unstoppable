@@ -168,9 +168,6 @@
       "memo": "บันทึก",
       "confirming": "กำลังยืนยัน",
       "confirm": "ยืนยัน",
-      "errMemoMissing": "ไม่มีบันทึก",
-      "errCalcAmount": "ไม่สามารถคำนวณจำนวนที่แนะนำได้",
-      "errPreflight": "คำขอ preflight ล้มเหลว",
       "errDepositUnavailable": "ไม่พบข้อมูลการฝาก โปรดลองอีกครั้ง"
     },
     "error": {

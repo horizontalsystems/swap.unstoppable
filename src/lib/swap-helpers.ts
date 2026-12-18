@@ -1,10 +1,46 @@
 import { assetFromString, Chain, USwapNumber } from '@uswap/core'
 import { TransferAttachment } from '@uswap/helpers/api'
 import { intervalToDuration } from 'date-fns'
+import { Asset } from '@/components/swap/asset'
 import { AssetRateMap } from '@/hooks/use-rates'
-import { QuoteResponseRoute } from '@/types'
+import { ProviderName, QuoteResponseRoute } from '@/types'
 
 export const QR_PROVIDERS = ['NEAR', 'LETSEXCHANGE', 'QUICKEX', 'STEALTHEX', 'SWAPUZ', 'EXOLIX', 'CCE', 'PEGASUS', 'LIZEX', 'BITANIA', 'XSWAP']
+
+// THORChain paid by a plain transfer, for a sender with no wallet to attach the memo with: the aggregator's
+// THORCHAIN_MEMOLESS provider. It is THORChain's second rail, not a provider of its own in the UI: without a
+// wallet it is quoted beside THORCHAIN and takes its place under THORChain's name (see useQuote), told apart by
+// `isMemolessRoute`. The deposit is matched to the swap by its amount, so the amount to send is the order's (up
+// to 0.001 below the one asked for) and the quote is priced at that floor.
+export const MEMOLESS_PROVIDER = 'THORCHAIN_MEMOLESS'
+
+// below this the provider answers `amountTooSmall`
+export const MEMOLESS_MIN_AMOUNT = '0.002'
+
+// a memoless route reads as THORChain everywhere downstream; this is what tells it apart
+export const isMemolessRoute = (route?: QuoteResponseRoute) => !!(route?.meta as Record<string, any> | undefined)?.thorchain?.memoless
+
+export const isThorchainProvider = (provider?: string) => provider === 'THORCHAIN' || provider === 'THORCHAIN_STREAMING'
+
+// What a memoless swap can sell: a chain's own coin on a chain the provider takes deposits on — never a token,
+// RUNE or a secured asset (whose identifier is not `<chain>.<ticker>`).
+export const isMemolessCoin = (asset: Asset | undefined, memolessChainIds: string[] | undefined): boolean =>
+  !!asset &&
+  !asset.address &&
+  asset.identifier === `${asset.chain}.${asset.ticker}` &&
+  asset.providers.includes('THORCHAIN' as ProviderName) &&
+  !!memolessChainIds?.includes(asset.chainId)
+
+// when a memoless deposit stops being taken, in seconds: the registration's own clock, else the order's window
+export const memolessExpiration = (route: QuoteResponseRoute): number | undefined => {
+  const registered = (route.meta as Record<string, any> | undefined)?.thorchain?.memoless?.registrationExpiresAt
+  const value = registered ?? route.expiresAt
+  if (value === undefined || value === null || value === '') return undefined
+  const n = typeof value === 'number' ? value : /^\d+$/.test(String(value)) ? Number(value) : Date.parse(String(value))
+  if (!Number.isFinite(n)) return undefined
+  // milliseconds are thirteen digits, seconds ten
+  return Math.floor(n > 1e11 ? n / 1000 : n)
+}
 
 export const getRouteMemo = (route: QuoteResponseRoute): string | undefined => {
   return route.execution?.method === 'thorchain_deposit' ? route.execution.memo : undefined

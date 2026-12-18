@@ -168,9 +168,6 @@
       "memo": "mémo",
       "confirming": "Confirmation",
       "confirm": "Confirmer",
-      "errMemoMissing": "Le mémo est manquant",
-      "errCalcAmount": "Échec du calcul du montant suggéré",
-      "errPreflight": "Échec de la requête de pré-vérification",
       "errDepositUnavailable": "Les détails du dépôt sont indisponibles. Veuillez réessayer."
     },
     "error": {

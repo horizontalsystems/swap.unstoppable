@@ -168,9 +168,6 @@
       "memo": "المذكرة",
       "confirming": "بنأكّد",
       "confirm": "أكّد",
-      "errMemoMissing": "المذكرة ناقصة",
-      "errCalcAmount": "فشل حساب المبلغ المقترح",
-      "errPreflight": "فشل طلب التحقّق المسبق",
       "errDepositUnavailable": "تفاصيل الإيداع مش متاحة. حاول تاني."
     },
     "error": {
