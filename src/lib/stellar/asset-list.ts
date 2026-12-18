@@ -49,20 +49,47 @@ const STELLAR_ASSETS: StellarAssetEntry[] = [
     coingeckoId: 'paypal-usd',
     logoURI: 'https://assets.coingecko.com/coins/images/31212/large/PYUSD_Logo.png'
   },
-  // Etherfuse stablebonds — CETES (Mexican), TESOURO (Brazilian) and USTRY (US) share one issuer.
-  { code: 'CETES', issuer: 'GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC', name: 'Etherfuse CETES', coingeckoId: 'cetes' },
+  // Etherfuse assets share one issuer.
+  {
+    code: 'CETES',
+    issuer: 'GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC',
+    name: 'Etherfuse CETES',
+    coingeckoId: 'cetes',
+    logoURI: 'https://api.etherfuse.com/images/token/cetes/image.png'
+  },
+  {
+    code: 'EUROB',
+    issuer: 'GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC',
+    name: 'Etherfuse EUROB',
+    coingeckoId: 'etherfuse-eurob',
+    logoURI: 'https://api.etherfuse.com/images/token/eurob/image.png'
+  },
+  {
+    code: 'GILTS',
+    issuer: 'GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC',
+    name: 'Etherfuse GILTS',
+    coingeckoId: 'etherfuse-gilts',
+    logoURI: 'https://api.etherfuse.com/images/token/gilts/image.png'
+  },
+  {
+    code: 'MEXe',
+    issuer: 'GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC',
+    name: 'Etherfuse MEXe',
+    logoURI: 'https://api.etherfuse.com/images/token/mexe/image.png'
+  },
   {
     code: 'TESOURO',
     issuer: 'GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC',
     name: 'Etherfuse Tesouro',
-    coingeckoId: 'etherfuse-tesouro'
+    coingeckoId: 'etherfuse-tesouro',
+    logoURI: 'https://api.etherfuse.com/images/token/tesouro/image.png'
   },
-  // not on CoinGecko, so no fiat value
   {
     code: 'USTRY',
     issuer: 'GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC',
     name: 'Etherfuse USTRY',
-    logoURI: 'https://stablebonds.s3.us-west-2.amazonaws.com/stablebond/spl-ustry.png'
+    coingeckoId: 'etherfuse-ustry-2',
+    logoURI: 'https://api.etherfuse.com/images/token/ustry/image.png'
   },
   { code: 'yXLM', issuer: 'GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55', name: 'Ultra Stellar XLM', coingeckoId: 'ultracapital-yxlm' },
   {
