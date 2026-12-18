@@ -46,6 +46,8 @@
       "errorSubmitting": "트랜잭션 제출 오류",
       "submittingTransaction": "트랜잭션 제출 중",
       "transactionSubmitted": "트랜잭션이 제출되었습니다",
+      "quoteExpired": "견적이 만료되었습니다. 업데이트된 견적을 확인하고 다시 확인해 주세요.",
+      "priceChanged": "가격이 변동되었습니다. 업데이트된 견적을 확인하고 다시 확인해 주세요.",
       "zecUnifiedDeposit": "이 주문의 입금 주소는 통합(u1…) Zcash 주소로, 연결된 지갑에서는 전송할 수 없습니다. 인스턴트 스왑을 사용해 통합 주소를 지원하는 지갑에서 입금하세요."
     },
     "confirm": {
@@ -166,11 +168,10 @@
       "sendDescription": "자기수탁 지갑에서 아래 주소로 정확히 {amount} {ticker} 를 전송하세요.",
       "destinationTag": "목적지 태그",
       "memo": "메모",
+      "memoText": "memo (유형: Text)",
+      "memoId": "memo (유형: ID)",
       "confirming": "확인 중",
       "confirm": "확인",
-      "errMemoMissing": "메모가 누락되었습니다",
-      "errCalcAmount": "권장 금액 계산에 실패했습니다",
-      "errPreflight": "프리플라이트 요청에 실패했습니다",
       "errDepositUnavailable": "입금 정보를 불러올 수 없습니다. 다시 시도해 주세요."
     },
     "error": {
@@ -191,6 +192,42 @@
       "invalidPrice": "유효하지 않은 가격",
       "missingConfig": "진입 어댑터에 구성이 누락되었습니다",
       "insufficientLiquidity": "기초 자산 중 하나의 온체인 유동성이 부족합니다. 슬리피지 허용 범위를 늘려 보세요."
+    },
+    "tabs": {
+      "swap": "스왑",
+      "private": "프라이빗",
+      "split": "분할",
+      "send": "전송",
+      "splitHint": "한 번의 입금을 두 주소로 지급",
+      "sendHint": "다른 주소로 프라이빗하게",
+      "unavailable": "이 기능은 일시적으로 사용할 수 없습니다. 나중에 다시 시도해 주세요."
+    },
+    "privateSend": {
+      "send": "전송",
+      "recipientGets": "수신자 수령액",
+      "button": "프라이빗 전송",
+      "fee": "서비스 수수료",
+      "titleAddresses": "주소 입력",
+      "titleConfirm": "프라이빗 전송 확인",
+      "recipientAddress": "수신자 주소 입력:",
+      "refundAddress": "환불 주소 입력:"
+    },
+    "split": {
+      "sell": "판매",
+      "buy": "구매",
+      "button": "분할",
+      "share": "첫 번째 주소의 비율",
+      "address": "주소 {number}",
+      "addressShare": "주소 {number} 입력 ({percent}%):",
+      "titleAddresses": "주소 입력",
+      "titleConfirm": "분할 스왑 확인",
+      "refundAddress": "환불 주소 입력:"
+    },
+    "deposit": {
+      "serviceFee": "서비스 수수료",
+      "providerFee": "제공자 수수료",
+      "rate": "환율",
+      "rateFloating": "변동 (예상)"
     }
   },
   "send": {
@@ -271,12 +308,15 @@
     "yesterday": "어제",
     "onlyCreatorModify": "원래 스왑을 만든 사람만 수정할 수 있습니다",
     "showQr": "QR 표시",
+    "depositDetails": "입금 상세",
     "modify": "수정",
     "cancelOrder": "주문 취소",
     "remaining": "{time} 남음",
     "loading": "로딩 중",
+    "notFound": "찾을 수 없음",
     "status": {
       "not_started": "입금 대기 중",
+      "signed": "확인 대기 중",
       "pending": "대기 중",
       "swapping": "스왑 중",
       "action_required": "조치 필요",

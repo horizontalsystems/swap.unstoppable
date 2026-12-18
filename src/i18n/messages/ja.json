@@ -46,6 +46,8 @@
       "errorSubmitting": "トランザクションの送信エラー",
       "submittingTransaction": "トランザクションを送信中",
       "transactionSubmitted": "トランザクションが送信されました",
+      "quoteExpired": "見積もりの有効期限が切れました。更新された見積もりを確認して、もう一度確定してください。",
+      "priceChanged": "価格が変動しました。更新された見積もりを確認して、もう一度確定してください。",
       "zecUnifiedDeposit": "この注文の入金アドレスは Zcash の統合アドレス（u1…）のため、接続中のウォレットからは送金できません。インスタントスワップを利用し、統合アドレスに対応したウォレットから入金してください。"
     },
     "confirm": {
@@ -166,11 +168,10 @@
       "sendDescription": "セルフカストディウォレットから下記のアドレスに正確に {amount} {ticker} を送信してください。",
       "destinationTag": "宛先タグ",
       "memo": "メモ",
+      "memoText": "memo（タイプ: Text）",
+      "memoId": "memo（タイプ: ID）",
       "confirming": "確認中",
       "confirm": "確認",
-      "errMemoMissing": "メモがありません",
-      "errCalcAmount": "推奨金額の計算に失敗しました",
-      "errPreflight": "プリフライトリクエストに失敗しました",
       "errDepositUnavailable": "入金情報を取得できません。もう一度お試しください。"
     },
     "error": {
@@ -191,6 +192,42 @@
       "invalidPrice": "無効な価格",
       "missingConfig": "エントリーアダプターに設定がありません",
       "insufficientLiquidity": "基礎資産のいずれかのオンチェーン流動性が不足しています。スリッページ許容範囲を引き上げてみてください。"
+    },
+    "tabs": {
+      "swap": "スワップ",
+      "private": "プライベート",
+      "split": "分割",
+      "send": "送信",
+      "splitHint": "1回の入金を2つのアドレスに支払い",
+      "sendHint": "別のアドレスへプライベートに送金",
+      "unavailable": "この機能は一時的にご利用いただけません。後でもう一度お試しください。"
+    },
+    "privateSend": {
+      "send": "送信",
+      "recipientGets": "受取人の受取額",
+      "button": "プライベート送金",
+      "fee": "サービス手数料",
+      "titleAddresses": "アドレスを入力",
+      "titleConfirm": "プライベート送金の確認",
+      "recipientAddress": "受取人のアドレスを入力:",
+      "refundAddress": "返金アドレスを入力："
+    },
+    "split": {
+      "sell": "売却",
+      "buy": "購入",
+      "button": "分割",
+      "share": "1つ目のアドレスの割合",
+      "address": "アドレス {number}",
+      "addressShare": "アドレス {number} を入力（{percent}%）:",
+      "titleAddresses": "アドレスを入力",
+      "titleConfirm": "分割スワップの確認",
+      "refundAddress": "返金アドレスを入力："
+    },
+    "deposit": {
+      "serviceFee": "サービス手数料",
+      "providerFee": "プロバイダー手数料",
+      "rate": "レート",
+      "rateFloating": "変動（概算）"
     }
   },
   "send": {
@@ -271,12 +308,15 @@
     "yesterday": "昨日",
     "onlyCreatorModify": "元のスワップ作成者のみが変更できます",
     "showQr": "QR を表示",
+    "depositDetails": "入金の詳細",
     "modify": "変更",
     "cancelOrder": "注文をキャンセル",
     "remaining": "残り {time}",
     "loading": "読み込み中",
+    "notFound": "見つかりません",
     "status": {
       "not_started": "入金待ち",
+      "signed": "確認待ち",
       "pending": "保留中",
       "swapping": "スワップ中",
       "action_required": "要対応",

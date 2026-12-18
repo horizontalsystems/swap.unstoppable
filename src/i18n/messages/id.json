@@ -46,6 +46,8 @@
       "errorSubmitting": "Gagal Mengirim Transaksi",
       "submittingTransaction": "Mengirim Transaksi",
       "transactionSubmitted": "Transaksi terkirim",
+      "quoteExpired": "Kutipan harga kedaluwarsa. Tinjau kutipan terbaru dan konfirmasi lagi.",
+      "priceChanged": "Harga berubah. Tinjau kutipan terbaru dan konfirmasi lagi.",
       "zecUnifiedDeposit": "Alamat setoran order ini adalah alamat Zcash terpadu (u1…) yang tidak dapat dikirimi oleh dompet yang terhubung. Gunakan pertukaran instan dan bayar setoran dari dompet yang mendukung alamat terpadu."
     },
     "confirm": {
@@ -166,11 +168,10 @@
       "sendDescription": "Kirim tepat {amount} {ticker} ke alamat di bawah dari dompet self-custody.",
       "destinationTag": "tag tujuan",
       "memo": "memo",
+      "memoText": "memo (tipe: Text)",
+      "memoId": "memo (tipe: ID)",
       "confirming": "Mengonfirmasi",
       "confirm": "Konfirmasi",
-      "errMemoMissing": "Memo tidak ada",
-      "errCalcAmount": "Gagal menghitung jumlah yang disarankan",
-      "errPreflight": "Gagal melakukan permintaan preflight",
       "errDepositUnavailable": "Detail deposit tidak tersedia. Silakan coba lagi."
     },
     "error": {
@@ -191,6 +192,42 @@
       "invalidPrice": "Harga Tidak Valid",
       "missingConfig": "Konfigurasi Hilang di Entry Adapter",
       "insufficientLiquidity": "Likuiditas on-chain tidak cukup untuk salah satu aset dasar. Coba tingkatkan toleransi slippage."
+    },
+    "tabs": {
+      "swap": "Tukar",
+      "private": "Privat",
+      "split": "Bagi",
+      "send": "Kirim",
+      "splitHint": "Satu deposit, dibayarkan ke dua alamat",
+      "sendHint": "Ke alamat lain, secara privat",
+      "unavailable": "Fitur ini sementara tidak tersedia. Silakan coba lagi nanti."
+    },
+    "privateSend": {
+      "send": "Kirim",
+      "recipientGets": "Penerima mendapat",
+      "button": "Kirim Secara Privat",
+      "fee": "Biaya layanan",
+      "titleAddresses": "Masukkan Alamat",
+      "titleConfirm": "Konfirmasi Pengiriman Privat",
+      "recipientAddress": "Masukkan alamat penerima:",
+      "refundAddress": "Masukkan alamat pengembalian:"
+    },
+    "split": {
+      "sell": "Jual",
+      "buy": "Beli",
+      "button": "Bagi",
+      "share": "Bagian alamat pertama",
+      "address": "Alamat {number}",
+      "addressShare": "Masukkan alamat {number} ({percent}%):",
+      "titleAddresses": "Masukkan Alamat",
+      "titleConfirm": "Konfirmasi Swap Terbagi",
+      "refundAddress": "Masukkan alamat pengembalian:"
+    },
+    "deposit": {
+      "serviceFee": "Biaya Layanan",
+      "providerFee": "Biaya Penyedia",
+      "rate": "Kurs",
+      "rateFloating": "Mengambang (perkiraan)"
     }
   },
   "send": {
@@ -271,12 +308,15 @@
     "yesterday": "Kemarin",
     "onlyCreatorModify": "Hanya pembuat pertukaran asli yang dapat mengubah",
     "showQr": "Tampilkan QR",
+    "depositDetails": "Detail Deposit",
     "modify": "Ubah",
     "cancelOrder": "Batalkan Order",
     "remaining": "{time} tersisa",
     "loading": "memuat",
+    "notFound": "Tidak ditemukan",
     "status": {
       "not_started": "Menunggu Setoran",
+      "signed": "Menunggu Konfirmasi",
       "pending": "Tertunda",
       "swapping": "Menukar",
       "action_required": "Tindakan Diperlukan",

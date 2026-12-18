@@ -46,6 +46,8 @@
       "errorSubmitting": "लेनदेन सबमिट करने में त्रुटि",
       "submittingTransaction": "लेनदेन सबमिट हो रहा है",
       "transactionSubmitted": "लेनदेन सबमिट हुआ",
+      "quoteExpired": "कोट की अवधि समाप्त हो गई। अपडेट किया गया कोट देखें और फिर से पुष्टि करें।",
+      "priceChanged": "कीमत बदल गई। अपडेट किया गया कोट देखें और फिर से पुष्टि करें।",
       "zecUnifiedDeposit": "इस ऑर्डर का जमा पता एक यूनिफ़ाइड (u1…) Zcash पता है, जिस पर कनेक्टेड वॉलेट नहीं भेज सकता। इंस्टेंट स्वैप का उपयोग करें और यूनिफ़ाइड पतों को सपोर्ट करने वाले वॉलेट से जमा का भुगतान करें।"
     },
     "confirm": {
@@ -166,11 +168,10 @@
       "sendDescription": "नीचे दिए गए पते पर सेल्फ-कस्टडी वॉलेट से ठीक {amount} {ticker} भेजें।",
       "destinationTag": "गंतव्य टैग",
       "memo": "मेमो",
+      "memoText": "memo (प्रकार: Text)",
+      "memoId": "memo (प्रकार: ID)",
       "confirming": "पुष्टि हो रही है",
       "confirm": "पुष्टि करें",
-      "errMemoMissing": "मेमो गायब है",
-      "errCalcAmount": "सुझाई गई राशि की गणना करने में विफल",
-      "errPreflight": "प्रीफ़्लाइट अनुरोध में विफल",
       "errDepositUnavailable": "डिपॉज़िट विवरण उपलब्ध नहीं हैं। कृपया फिर से प्रयास करें।"
     },
     "error": {
@@ -191,6 +192,42 @@
       "invalidPrice": "अमान्य मूल्य",
       "missingConfig": "एंट्री एडाप्टर में कॉन्फ़िगरेशन गायब है",
       "insufficientLiquidity": "अंतर्निहित एसेट में से किसी एक के लिए अपर्याप्त ऑन-चेन लिक्विडिटी। स्लिपेज सहनशीलता बढ़ाकर देखें।"
+    },
+    "tabs": {
+      "swap": "स्वैप",
+      "private": "निजी",
+      "split": "विभाजित करें",
+      "send": "भेजें",
+      "splitHint": "एक जमा, दो पतों पर भुगतान",
+      "sendHint": "किसी दूसरे पते पर, निजी रूप से",
+      "unavailable": "यह सुविधा अस्थायी रूप से उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।"
+    },
+    "privateSend": {
+      "send": "भेजें",
+      "recipientGets": "प्राप्तकर्ता को मिलेगा",
+      "button": "निजी रूप से भेजें",
+      "fee": "सेवा शुल्क",
+      "titleAddresses": "पते दर्ज करें",
+      "titleConfirm": "निजी भेजने की पुष्टि करें",
+      "recipientAddress": "प्राप्तकर्ता का पता दर्ज करें:",
+      "refundAddress": "रिफ़ंड पता दर्ज करें:"
+    },
+    "split": {
+      "sell": "बेचें",
+      "buy": "खरीदें",
+      "button": "विभाजित करें",
+      "share": "पहले पते का हिस्सा",
+      "address": "पता {number}",
+      "addressShare": "पता {number} दर्ज करें ({percent}%):",
+      "titleAddresses": "पते दर्ज करें",
+      "titleConfirm": "विभाजित स्वैप की पुष्टि करें",
+      "refundAddress": "रिफ़ंड पता दर्ज करें:"
+    },
+    "deposit": {
+      "serviceFee": "सेवा शुल्क",
+      "providerFee": "प्रदाता शुल्क",
+      "rate": "दर",
+      "rateFloating": "फ़्लोटिंग (अनुमान)"
     }
   },
   "send": {
@@ -271,12 +308,15 @@
     "yesterday": "कल",
     "onlyCreatorModify": "केवल मूल स्वैप निर्माता ही संशोधित कर सकता है",
     "showQr": "QR दिखाएँ",
+    "depositDetails": "जमा विवरण",
     "modify": "संशोधित करें",
     "cancelOrder": "ऑर्डर रद्द करें",
     "remaining": "{time} शेष",
     "loading": "लोड हो रहा है",
+    "notFound": "नहीं मिला",
     "status": {
       "not_started": "जमा लंबित",
+      "signed": "पुष्टि की प्रतीक्षा",
       "pending": "लंबित",
       "swapping": "स्वैप हो रहा है",
       "action_required": "कार्रवाई आवश्यक",

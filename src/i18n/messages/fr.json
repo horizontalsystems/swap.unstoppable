@@ -46,6 +46,8 @@
       "errorSubmitting": "Erreur lors de l'envoi de la transaction",
       "submittingTransaction": "Envoi de la transaction",
       "transactionSubmitted": "Transaction envoyée",
+      "quoteExpired": "Le devis a expiré. Vérifiez le devis mis à jour et confirmez à nouveau.",
+      "priceChanged": "Le prix a changé. Vérifiez le devis mis à jour et confirmez à nouveau.",
       "zecUnifiedDeposit": "L'adresse de dépôt de cet ordre est une adresse Zcash unifiée (u1…), vers laquelle le portefeuille connecté ne peut pas envoyer. Utilisez l'échange instantané et payez le dépôt depuis un portefeuille qui prend en charge les adresses unifiées."
     },
     "confirm": {
@@ -166,11 +168,10 @@
       "sendDescription": "Envoyez exactement {amount} {ticker} à l'adresse ci-dessous depuis un portefeuille auto-hébergé.",
       "destinationTag": "tag de destination",
       "memo": "mémo",
+      "memoText": "mémo (type : Text)",
+      "memoId": "mémo (type : ID)",
       "confirming": "Confirmation",
       "confirm": "Confirmer",
-      "errMemoMissing": "Le mémo est manquant",
-      "errCalcAmount": "Échec du calcul du montant suggéré",
-      "errPreflight": "Échec de la requête de pré-vérification",
       "errDepositUnavailable": "Les détails du dépôt sont indisponibles. Veuillez réessayer."
     },
     "error": {
@@ -191,6 +192,42 @@
       "invalidPrice": "Prix invalide",
       "missingConfig": "Configuration manquante dans l'adaptateur d'entrée",
       "insufficientLiquidity": "Liquidité on-chain insuffisante pour l'un des actifs sous-jacents. Essayez d'augmenter la tolérance au slippage."
+    },
+    "tabs": {
+      "swap": "Échanger",
+      "private": "Privé",
+      "split": "Répartir",
+      "send": "Envoyer",
+      "splitHint": "Un dépôt, versé à deux adresses",
+      "sendHint": "Vers une autre adresse, en privé",
+      "unavailable": "Cette fonctionnalité est temporairement indisponible. Veuillez réessayer plus tard."
+    },
+    "privateSend": {
+      "send": "Envoyer",
+      "recipientGets": "Le destinataire reçoit",
+      "button": "Envoyer en privé",
+      "fee": "Frais de service",
+      "titleAddresses": "Saisir les adresses",
+      "titleConfirm": "Confirmer l'envoi privé",
+      "recipientAddress": "Saisissez l'adresse du destinataire :",
+      "refundAddress": "Saisir l'adresse de remboursement :"
+    },
+    "split": {
+      "sell": "Vendre",
+      "buy": "Acheter",
+      "button": "Répartir",
+      "share": "Part de la première adresse",
+      "address": "Adresse {number}",
+      "addressShare": "Saisissez l'adresse {number} ({percent} %) :",
+      "titleAddresses": "Saisir les adresses",
+      "titleConfirm": "Confirmer l'échange réparti",
+      "refundAddress": "Saisir l'adresse de remboursement :"
+    },
+    "deposit": {
+      "serviceFee": "Frais de service",
+      "providerFee": "Frais du fournisseur",
+      "rate": "Taux",
+      "rateFloating": "Flottant (estimation)"
     }
   },
   "send": {
@@ -271,12 +308,15 @@
     "yesterday": "Hier",
     "onlyCreatorModify": "Seul le créateur initial de l'échange peut le modifier",
     "showQr": "Afficher le QR",
+    "depositDetails": "Détails du dépôt",
     "modify": "Modifier",
     "cancelOrder": "Annuler l'ordre",
     "remaining": "{time} restant",
     "loading": "chargement",
+    "notFound": "Introuvable",
     "status": {
       "not_started": "Dépôt en attente",
+      "signed": "En attente de confirmation",
       "pending": "En attente",
       "swapping": "Échange en cours",
       "action_required": "Action requise",

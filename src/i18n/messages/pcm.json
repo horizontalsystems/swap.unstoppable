@@ -46,6 +46,8 @@
       "errorSubmitting": "Error Dey Submit Transaction",
       "submittingTransaction": "Dey Submit Transaction",
       "transactionSubmitted": "Dem don submit transaction",
+      "quoteExpired": "Di quote don expire. Check di new quote and confirm again.",
+      "priceChanged": "Di price don change. Check di new quote and confirm again.",
       "zecUnifiedDeposit": "Di deposit address for dis order na unified (u1…) Zcash address, and di wallet wey you connect no fit send go am. Use instant swap and pay di deposit from wallet wey dey support unified address."
     },
     "confirm": {
@@ -166,11 +168,10 @@
       "sendDescription": "Send exactly {amount} {ticker} to di address wey dey below from self custody wallet.",
       "destinationTag": "destination tag",
       "memo": "memo",
+      "memoText": "memo (type: Text)",
+      "memoId": "memo (type: ID)",
       "confirming": "Dey Confirm",
       "confirm": "Confirm",
-      "errMemoMissing": "Memo no dey",
-      "errCalcAmount": "E no fit calculate di suggested amount",
-      "errPreflight": "E no fit preflight request",
       "errDepositUnavailable": "Deposit details no dey available. Abeg try again."
     },
     "error": {
@@ -191,6 +192,42 @@
       "invalidPrice": "Invalid Price",
       "missingConfig": "Configuration no dey for Entry Adapter",
       "insufficientLiquidity": "On-chain liquidity no reach for one of di underlying assets. Try increase di slippage tolerance."
+    },
+    "tabs": {
+      "swap": "Swap",
+      "private": "Private",
+      "split": "Split",
+      "send": "Send",
+      "splitHint": "One deposit, dem go pay am to two address",
+      "sendHint": "To another address, for private",
+      "unavailable": "Dis feature no dey available for now. Abeg try again later."
+    },
+    "privateSend": {
+      "send": "Send",
+      "recipientGets": "Wetin recipient go get",
+      "button": "Send Am Private",
+      "fee": "Service fee",
+      "titleAddresses": "Enter Addresses",
+      "titleConfirm": "Confirm Private Send",
+      "recipientAddress": "Enter recipient address:",
+      "refundAddress": "Enter refund address:"
+    },
+    "split": {
+      "sell": "Sell",
+      "buy": "Buy",
+      "button": "Split",
+      "share": "Share of di first address",
+      "address": "Address {number}",
+      "addressShare": "Enter address {number} ({percent}%):",
+      "titleAddresses": "Enter Addresses",
+      "titleConfirm": "Confirm Split Swap",
+      "refundAddress": "Enter refund address:"
+    },
+    "deposit": {
+      "serviceFee": "Service Fee",
+      "providerFee": "Provider Fee",
+      "rate": "Rate",
+      "rateFloating": "Floating (estimate)"
     }
   },
   "send": {
@@ -271,12 +308,15 @@
     "yesterday": "Yesterday",
     "onlyCreatorModify": "Na only di original swap creator fit modify am",
     "showQr": "Show QR",
+    "depositDetails": "Deposit Details",
     "modify": "Modify",
     "cancelOrder": "Cancel Order",
     "remaining": "{time} remain",
     "loading": "dey load",
+    "notFound": "We no find am",
     "status": {
       "not_started": "Deposit Dey Pending",
+      "signed": "Dey wait for confirmation",
       "pending": "Pending",
       "swapping": "Dey Swap",
       "action_required": "Action Dey Needed",

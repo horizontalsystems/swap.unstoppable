@@ -9,8 +9,7 @@
 # Secrets (repository → Settings → Environments → dev):
 #   DEV_SSH_HOST, DEV_SSH_USER, DEV_SSH_KEY, DEV_SSH_KNOWN_HOSTS  — as in uswap-server's workflow
 # Variables (same environment, "Variables" tab):
-#   NEXT_PUBLIC_USWAP_API_URL      required — e.g. https://swap-dev.unstoppable.money/api/v2
-#   NEXT_PUBLIC_MEMOLESS_API       required — e.g. https://swap-dev.unstoppable.money/memoless/api/v1
+#   NEXT_PUBLIC_USWAP_API_URL      required — https://swap-dev.unstoppable.money/api/v3 (the app needs the v3 API)
 #   NEXT_PUBLIC_USWAP_API_KEY      the uswap-server API key the site uses (public: it ships to browsers)
 #   NEXT_PUBLIC_BLOCKCHAIR_API_KEY optional
 #   NEXT_PUBLIC_ALCHEMY_ETH_RPC_URL optional
@@ -59,14 +58,13 @@ jobs:
       - name: Build
         env:
           NEXT_PUBLIC_USWAP_API_URL: ${{ vars.NEXT_PUBLIC_USWAP_API_URL }}
-          NEXT_PUBLIC_MEMOLESS_API: ${{ vars.NEXT_PUBLIC_MEMOLESS_API }}
           NEXT_PUBLIC_USWAP_API_KEY: ${{ vars.NEXT_PUBLIC_USWAP_API_KEY }}
           NEXT_PUBLIC_BLOCKCHAIR_API_KEY: ${{ vars.NEXT_PUBLIC_BLOCKCHAIR_API_KEY }}
           NEXT_PUBLIC_ALCHEMY_ETH_RPC_URL: ${{ vars.NEXT_PUBLIC_ALCHEMY_ETH_RPC_URL }}
           NEXT_PUBLIC_APP_ID: ${{ vars.NEXT_PUBLIC_APP_ID }}
           NEXT_TELEMETRY_DISABLED: '1'
         run: |
-          for v in NEXT_PUBLIC_USWAP_API_URL NEXT_PUBLIC_MEMOLESS_API NEXT_PUBLIC_USWAP_API_KEY; do
+          for v in NEXT_PUBLIC_USWAP_API_URL NEXT_PUBLIC_USWAP_API_KEY; do
             if [ -z "${!v}" ]; then echo "environment variable $v is not set" >&2; exit 1; fi
           done
           npm run build

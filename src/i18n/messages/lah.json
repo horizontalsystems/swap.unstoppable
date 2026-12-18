@@ -46,6 +46,8 @@
       "errorSubmitting": "ٹرانزیکشن جمع کرائݨ وچ خرابی",
       "submittingTransaction": "ٹرانزیکشن جمع کرائی ویندی پئی",
       "transactionSubmitted": "ٹرانزیکشن جمع تھی گئی",
+      "quoteExpired": "کوٹ دی معیاد مُک گئی اے۔ نواں کوٹ ویکھو تے فیر تصدیق کرو۔",
+      "priceChanged": "قیمت بدل گئی اے۔ نواں کوٹ ویکھو تے فیر تصدیق کرو۔",
       "zecUnifiedDeposit": "ایں آرڈر دا ڈپازٹ ایڈریس ہک یونیفائیڈ (u1…) Zcash ایڈریس اے، جتھاں جُڑیا ہویا والیٹ نئیں بھیج سڳدا۔ انسٹنٹ سویپ ورتو تے ڈپازٹ اینجھے والیٹ توں ادا کرو جہڑا یونیفائیڈ ایڈریس سپورٹ کریندا اے۔"
     },
     "confirm": {
@@ -166,11 +168,10 @@
       "sendDescription": "تلوار ڈتے ایڈریس تے سیلف کسٹڈی والیٹ کنوں بالکل {amount} {ticker} گھلو۔",
       "destinationTag": "منزل ٹیگ",
       "memo": "میمو",
+      "memoText": "memo (قسم: Text)",
+      "memoId": "memo (قسم: ID)",
       "confirming": "تصدیق تھیندی پئی",
       "confirm": "تصدیق کرو",
-      "errMemoMissing": "میمو غائب اے",
-      "errCalcAmount": "تجویز کیتی رقم دا حساب لاوݨ وچ ناکامی",
-      "errPreflight": "پری فلائٹ درخواست ناکام",
       "errDepositUnavailable": "ڈپازٹ دیاں تفصیلاں دستیاب نہیں۔ مہربانی کر کے فیر کوشش کرو۔"
     },
     "error": {
@@ -191,6 +192,42 @@
       "invalidPrice": "غلط قیمت",
       "missingConfig": "اینٹری اڈیپٹر وچ کنفیگریشن غائب اے",
       "insufficientLiquidity": "بنیادی اثاثیاں وچوں ہک آستے ناکافی آن چین لیکویڈیٹی۔ سلپیج برداشت ودھا کے کوشش کرو۔"
+    },
+    "tabs": {
+      "swap": "سویپ",
+      "private": "نجی",
+      "split": "ونڈو",
+      "send": "گھلو",
+      "splitHint": "اک ڈپازٹ، دو پتیاں تے ادائیگی",
+      "sendHint": "کسے ہور پتے تے، نجی طور تے",
+      "unavailable": "ایہہ فیچر عارضی طور تے دستیاب نہیں۔ بعد وچ فیر کوشش کرو۔"
+    },
+    "privateSend": {
+      "send": "گھلو",
+      "recipientGets": "وصول کرن والے نوں ملے گا",
+      "button": "نجی طور تے بھیجو",
+      "fee": "سروس فیس",
+      "titleAddresses": "ایڈریس درج کرو",
+      "titleConfirm": "نجی ترسیل دی تصدیق کرو",
+      "recipientAddress": "وصول کرن والے دا پتہ لکھو:",
+      "refundAddress": "رقم واپسی ایڈریس درج کرو:"
+    },
+    "split": {
+      "sell": "وکری",
+      "buy": "خریداری",
+      "button": "ونڈو",
+      "share": "پہلے پتے دا حصہ",
+      "address": "پتہ {number}",
+      "addressShare": "پتہ {number} لکھو ({percent}%):",
+      "titleAddresses": "ایڈریس درج کرو",
+      "titleConfirm": "ونڈے ہوئے سواپ دی تصدیق کرو",
+      "refundAddress": "رقم واپسی ایڈریس درج کرو:"
+    },
+    "deposit": {
+      "serviceFee": "سروس فیس",
+      "providerFee": "فراہم کنندہ دی فیس",
+      "rate": "شرح",
+      "rateFloating": "متغیر (اندازہ)"
     }
   },
   "send": {
@@ -271,12 +308,15 @@
     "yesterday": "کلھ",
     "onlyCreatorModify": "صرف اصل سویپ بݨاوݨ والا ای ترمیم کر سڳدے",
     "showQr": "QR ݙکھاؤ",
+    "depositDetails": "ڈپازٹ دی تفصیل",
     "modify": "ترمیم کرو",
     "cancelOrder": "آرڈر منسوخ کرو",
     "remaining": "{time} باقی",
     "loading": "لوڈ تھیندا پئے",
+    "notFound": "نہیں لبھیا",
     "status": {
       "not_started": "ڈپازٹ زیر التواء",
+      "signed": "تصدیق دی اڈیک",
       "pending": "زیر التواء",
       "swapping": "سویپ تھیندا پئے",
       "action_required": "کارروائی درکار",

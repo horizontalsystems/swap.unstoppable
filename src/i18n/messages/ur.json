@@ -46,6 +46,8 @@
       "errorSubmitting": "ٹرانزیکشن جمع کرانے میں خرابی",
       "submittingTransaction": "ٹرانزیکشن جمع کرائی جا رہی ہے",
       "transactionSubmitted": "ٹرانزیکشن جمع ہو گئی",
+      "quoteExpired": "کوٹ کی میعاد ختم ہو گئی۔ تازہ کوٹ دیکھیں اور دوبارہ تصدیق کریں۔",
+      "priceChanged": "قیمت بدل گئی۔ تازہ کوٹ دیکھیں اور دوبارہ تصدیق کریں۔",
       "zecUnifiedDeposit": "اس آرڈر کا ڈپازٹ ایڈریس ایک یونیفائیڈ (u1…) Zcash ایڈریس ہے، جس پر منسلک والیٹ نہیں بھیج سکتا۔ انسٹنٹ سویپ استعمال کریں اور ڈپازٹ ایسے والیٹ سے ادا کریں جو یونیفائیڈ ایڈریس سپورٹ کرتا ہو۔"
     },
     "confirm": {
@@ -166,11 +168,10 @@
       "sendDescription": "نیچے دیے گئے ایڈریس پر سیلف کسٹڈی والیٹ سے بالکل {amount} {ticker} بھیجیں۔",
       "destinationTag": "منزل ٹیگ",
       "memo": "میمو",
+      "memoText": "memo (قسم: Text)",
+      "memoId": "memo (قسم: ID)",
       "confirming": "تصدیق ہو رہی ہے",
       "confirm": "تصدیق کریں",
-      "errMemoMissing": "میمو غائب ہے",
-      "errCalcAmount": "تجویز کردہ رقم کا حساب لگانے میں ناکامی",
-      "errPreflight": "پری فلائٹ درخواست ناکام",
       "errDepositUnavailable": "ڈپازٹ کی تفصیلات دستیاب نہیں ہیں۔ براہ کرم دوبارہ کوشش کریں۔"
     },
     "error": {
@@ -191,6 +192,42 @@
       "invalidPrice": "غلط قیمت",
       "missingConfig": "اینٹری اڈیپٹر میں کنفیگریشن غائب ہے",
       "insufficientLiquidity": "بنیادی اثاثوں میں سے کسی ایک کے لیے ناکافی آن چین لیکویڈیٹی۔ سلپیج برداشت بڑھا کر کوشش کریں۔"
+    },
+    "tabs": {
+      "swap": "سویپ",
+      "private": "نجی",
+      "split": "تقسیم",
+      "send": "بھیجیں",
+      "splitHint": "ایک ڈپازٹ، دو پتوں پر ادائیگی",
+      "sendHint": "کسی دوسرے پتے پر، نجی طور پر",
+      "unavailable": "یہ فیچر عارضی طور پر دستیاب نہیں۔ براہِ کرم بعد میں دوبارہ کوشش کریں۔"
+    },
+    "privateSend": {
+      "send": "بھیجیں",
+      "recipientGets": "وصول کنندہ کو ملے گا",
+      "button": "نجی طور پر بھیجیں",
+      "fee": "سروس فیس",
+      "titleAddresses": "ایڈریسز درج کریں",
+      "titleConfirm": "نجی ترسیل کی تصدیق کریں",
+      "recipientAddress": "وصول کنندہ کا پتہ درج کریں:",
+      "refundAddress": "رقم واپسی ایڈریس درج کریں:"
+    },
+    "split": {
+      "sell": "فروخت",
+      "buy": "خریداری",
+      "button": "تقسیم",
+      "share": "پہلے پتے کا حصہ",
+      "address": "پتہ {number}",
+      "addressShare": "پتہ {number} درج کریں ({percent}%):",
+      "titleAddresses": "ایڈریسز درج کریں",
+      "titleConfirm": "تقسیم شدہ سواپ کی تصدیق کریں",
+      "refundAddress": "رقم واپسی ایڈریس درج کریں:"
+    },
+    "deposit": {
+      "serviceFee": "سروس فیس",
+      "providerFee": "فراہم کنندہ کی فیس",
+      "rate": "شرح",
+      "rateFloating": "متغیر (تخمینہ)"
     }
   },
   "send": {
@@ -271,12 +308,15 @@
     "yesterday": "کل",
     "onlyCreatorModify": "صرف اصل سویپ بنانے والا ہی ترمیم کر سکتا ہے",
     "showQr": "QR دکھائیں",
+    "depositDetails": "ڈپازٹ کی تفصیلات",
     "modify": "ترمیم کریں",
     "cancelOrder": "آرڈر منسوخ کریں",
     "remaining": "{time} باقی",
     "loading": "لوڈ ہو رہا ہے",
+    "notFound": "نہیں ملا",
     "status": {
       "not_started": "ڈپازٹ زیر التواء",
+      "signed": "تصدیق کا انتظار",
       "pending": "زیر التواء",
       "swapping": "سویپ ہو رہا ہے",
       "action_required": "کارروائی درکار",

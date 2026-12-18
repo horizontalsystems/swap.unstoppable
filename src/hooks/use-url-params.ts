@@ -14,6 +14,9 @@ const BUY = '-buy-'
 const isNativeAsset = (asset: Asset) => asset.chain === asset.ticker
 const toSlug = (asset: Asset) => (isNativeAsset(asset) ? asset.ticker : asset.identifier)
 
+const pairPath = (assetFrom?: Asset, assetTo?: Asset) =>
+  assetFrom && assetTo ? `/${SELL}${toSlug(assetFrom)}${BUY}${toSlug(assetTo)}` : `/${SELL}BTC${BUY}XMR`
+
 function parsePath(pathname: string): { sell: string | null; buy: string | null } {
   if (!pathname.startsWith(`/${SELL}`)) return { sell: null, buy: null }
   const rest = pathname.slice(1 + SELL.length)
@@ -66,10 +69,25 @@ export const useUrlParams = () => {
       skipNextSync.current = false
       return
     }
-    const newPath = `/${SELL}${toSlug(assetFrom)}${BUY}${toSlug(assetTo)}`
+    const newPath = pairPath(assetFrom, assetTo)
     const newUrl = `${newPath}${window.location.search}`
     if (window.location.pathname + window.location.search !== newUrl) {
-      window.history.replaceState(window.history.state, '', newUrl)
+      // a null state (not Next's own) makes the router pick the new path up, so usePathname and the tab links
+      // carry the pair now selected, not the one the page was loaded on
+      window.history.replaceState(null, '', newUrl)
     }
   }, [assetFrom, assetTo])
+}
+
+// The Split and Send tabs keep the Swap tab's pair in the path: opened on a bare `/`, they put the stored pair
+// (or the default one) there, so the URL names the pair on every tab and the Swap tab link leads back to it.
+export const usePairInPath = (enabled: boolean) => {
+  const pathname = usePathname()
+  const { assetFrom, assetTo, hasHydrated } = useSwapStore()
+
+  useEffect(() => {
+    if (!enabled || !hasHydrated || pathname !== '/') return
+    // a null state (not Next's own) makes the router pick the new path up, so usePathname and the tab links follow
+    window.history.replaceState(null, '', `${pairPath(assetFrom, assetTo)}${window.location.search}`)
+  }, [enabled, hasHydrated, pathname, assetFrom, assetTo])
 }

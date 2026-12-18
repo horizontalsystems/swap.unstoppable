@@ -46,6 +46,8 @@
       "errorSubmitting": "Erro ao enviar a transação",
       "submittingTransaction": "Enviando transação",
       "transactionSubmitted": "Transação enviada",
+      "quoteExpired": "A cotação expirou. Revise a cotação atualizada e confirme novamente.",
+      "priceChanged": "O preço mudou. Revise a cotação atualizada e confirme novamente.",
       "zecUnifiedDeposit": "O endereço de depósito desta ordem é um endereço Zcash unificado (u1…), para o qual a carteira conectada não consegue enviar. Use a troca instantânea e pague o depósito a partir de uma carteira que suporte endereços unificados."
     },
     "confirm": {
@@ -166,11 +168,10 @@
       "sendDescription": "Envie exatamente {amount} {ticker} para o endereço abaixo a partir de uma carteira de autocustódia.",
       "destinationTag": "tag de destino",
       "memo": "memo",
+      "memoText": "memo (tipo: Text)",
+      "memoId": "memo (tipo: ID)",
       "confirming": "Confirmando",
       "confirm": "Confirmar",
-      "errMemoMissing": "O memo está faltando",
-      "errCalcAmount": "Falha ao calcular o valor sugerido",
-      "errPreflight": "Falha na solicitação de pré-verificação",
       "errDepositUnavailable": "Os detalhes do depósito não estão disponíveis. Tente novamente."
     },
     "error": {
@@ -191,6 +192,42 @@
       "invalidPrice": "Preço inválido",
       "missingConfig": "Configuração ausente no adaptador de entrada",
       "insufficientLiquidity": "Liquidez on-chain insuficiente para um dos ativos subjacentes. Tente aumentar a tolerância de slippage."
+    },
+    "tabs": {
+      "swap": "Trocar",
+      "private": "Privado",
+      "split": "Dividir",
+      "send": "Enviar",
+      "splitHint": "Um depósito, pago a dois endereços",
+      "sendHint": "Para outro endereço, de forma privada",
+      "unavailable": "Este recurso está temporariamente indisponível. Tente novamente mais tarde."
+    },
+    "privateSend": {
+      "send": "Enviar",
+      "recipientGets": "O destinatário recebe",
+      "button": "Enviar de forma privada",
+      "fee": "Taxa de serviço",
+      "titleAddresses": "Insira os endereços",
+      "titleConfirm": "Confirmar envio privado",
+      "recipientAddress": "Insira o endereço do destinatário:",
+      "refundAddress": "Insira o endereço de reembolso:"
+    },
+    "split": {
+      "sell": "Vender",
+      "buy": "Comprar",
+      "button": "Dividir",
+      "share": "Parte do primeiro endereço",
+      "address": "Endereço {number}",
+      "addressShare": "Insira o endereço {number} ({percent}%):",
+      "titleAddresses": "Insira os endereços",
+      "titleConfirm": "Confirmar swap dividido",
+      "refundAddress": "Insira o endereço de reembolso:"
+    },
+    "deposit": {
+      "serviceFee": "Taxa de serviço",
+      "providerFee": "Taxa do provedor",
+      "rate": "Taxa de câmbio",
+      "rateFloating": "Flutuante (estimativa)"
     }
   },
   "send": {
@@ -271,12 +308,15 @@
     "yesterday": "Ontem",
     "onlyCreatorModify": "Apenas o criador original da troca pode modificar",
     "showQr": "Mostrar QR",
+    "depositDetails": "Detalhes do depósito",
     "modify": "Modificar",
     "cancelOrder": "Cancelar ordem",
     "remaining": "{time} restante",
     "loading": "carregando",
+    "notFound": "Não encontrado",
     "status": {
       "not_started": "Depósito pendente",
+      "signed": "Aguardando confirmação",
       "pending": "Pendente",
       "swapping": "Trocando",
       "action_required": "Ação necessária",

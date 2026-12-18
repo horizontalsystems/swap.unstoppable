@@ -75,9 +75,12 @@ export const InstantSwap = ({ assetFrom, assetTo, channel }: SwapMemolessChannel
               </div>
             )}
 
-            <div className="size-50 overflow-hidden rounded-4xl bg-white p-3">
-              <Image src={channel.qrCodeData} alt="QR Code" className={cn('h-full w-full', { 'blur-sm': isBlurred })} width={200} height={200} />
-            </div>
+            {/* the server cannot encode every chain's deposit as a QR — the address and amount above are enough */}
+            {channel.qrCodeData && (
+              <div className="size-50 overflow-hidden rounded-4xl bg-white p-3">
+                <Image src={channel.qrCodeData} alt="QR Code" className={cn('h-full w-full', { 'blur-sm': isBlurred })} width={200} height={200} />
+              </div>
+            )}
 
             {channel.expiration && (
               <div className="text-jacob text-xs font-semibold">

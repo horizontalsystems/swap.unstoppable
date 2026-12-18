@@ -22,18 +22,15 @@ import { ensureAmlPrecheck } from '@/hooks/use-aml-precheck'
 import { useProviders } from '@/hooks/use-providers'
 import { useQuote } from '@/hooks/use-quote'
 import { useAccounts, useSelectedAccount } from '@/hooks/use-wallets'
+import { EXTRA_CHAIN_VALIDATORS } from '@/lib/address'
 import { parseApiError, previewSwap } from '@/lib/api'
 import { prepareQuoteForLimitSwap, prepareQuoteForStreaming } from '@/lib/memo-helpers'
-import { QR_PROVIDERS } from '@/lib/swap-helpers'
+import { isMemolessRoute, isThorchainProvider, MEMOLESS_PROVIDER, QR_PROVIDERS } from '@/lib/swap-helpers'
 import { cn, truncate } from '@/lib/utils'
 import { zcashRuleAllows } from '@/lib/zcash'
 import { useIsLimitSwap, useLimitSwapBuyAmount, useLimitSwapExpiry } from '@/store/limit-swap-store'
 import { WalletAccount } from '@/store/wallets-store'
 import { ProviderName, QuoteResponseRoute, ZcashAddressRule } from '@/types'
-
-const EXTRA_CHAIN_VALIDATORS: Record<string, (address: string) => boolean> = {
-  XMR: address => /^[48][1-9A-HJ-NP-Za-km-z]{94}$/.test(address) || /^[48][1-9A-HJ-NP-Za-km-z]{105}$/.test(address)
-}
 
 interface SwapRecipientProps {
   provider: ProviderName
@@ -84,6 +81,12 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
   const addressRulesRef = useRef(quoteAddressRules)
   if (quoteAddressRules) addressRulesRef.current = quoteAddressRules
   const addressRules = quoteAddressRules ?? addressRulesRef.current
+
+  // Likewise the rail: a THORChain route quoted without a wallet is its memoless one. Once seen for this
+  // screen it stays, so an emptied `quotes` cannot send the preview to THORChain's own rail, which needs a wallet.
+  const quoteIsMemoless = isMemolessRoute(quotes.find(q => q.providers[0] === provider))
+  const memolessRef = useRef(quoteIsMemoless)
+  if (quoteIsMemoless) memolessRef.current = true
 
   if (!assetFrom || !assetTo) return null
 
@@ -145,6 +148,10 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
     const sourceAddress = selectedAccount?.address
     const resolvedRefundAddress = refundRequired ? refundAddress : provider === 'MAYACHAIN' ? undefined : selectedAccount?.address
 
+    // without a wallet there is nothing to attach a memo with: THORChain is paid through its memoless rail,
+    // a plain transfer to a deposit address. A limit order lives in a memo, so it always has a wallet.
+    const isMemoless = !selectedAccount && !isLimitSwap && isThorchainProvider(provider) && memolessRef.current
+
     // previews are free — nothing is created until the user confirms (commit)
     const preview = async () => {
       const route = await previewSwap({
@@ -156,9 +163,9 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
         destinationAddress,
         refundAddress: resolvedRefundAddress,
         slippage: isLimitSwap ? 0 : (slippage ?? 99),
-        provider,
+        provider: isMemoless ? (MEMOLESS_PROVIDER as ProviderName) : provider,
         // the deposit-address flow (no wallet) shows the commit's deposit QR
-        generateQR: !selectedAccount && QR_PROVIDERS.includes(provider) ? true : undefined
+        generateQR: !selectedAccount && (isMemoless || QR_PROVIDERS.includes(provider)) ? true : undefined
       })
 
       // the API doesn't echo the request addresses — the confirm screen and plugins need them
@@ -167,7 +174,7 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
       // For THORChain limit orders, modify the memo to use limit order format
       if (isLimitSwap && (provider === 'THORCHAIN' || provider === 'THORCHAIN_STREAMING')) {
         quote = prepareQuoteForLimitSwap(quote, limitSwapBuyAmount, limitSwapExpiry)
-      } else if (provider === 'THORCHAIN' || provider === 'THORCHAIN_STREAMING') {
+      } else if (!isMemoless && (provider === 'THORCHAIN' || provider === 'THORCHAIN_STREAMING')) {
         quote = prepareQuoteForStreaming(quote, twapMode, customInterval, customQuantity)
       }
 

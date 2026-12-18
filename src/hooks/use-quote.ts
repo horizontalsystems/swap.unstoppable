@@ -1,8 +1,11 @@
 import { RefetchOptions, useQuery } from '@tanstack/react-query'
 import { USwapNumber } from '@uswap/core'
 import { AppConfig } from '@/config'
+import { useProviders } from '@/hooks/use-providers'
 import { useAssetFrom, useAssetTo, useSlippage, useSwap } from '@/hooks/use-swap'
+import { useSelectedAccount } from '@/hooks/use-wallets'
 import { getRate, parseApiError } from '@/lib/api'
+import { isMemolessCoin, MEMOLESS_PROVIDER } from '@/lib/swap-helpers'
 import { useIsLimitSwap } from '@/store/limit-swap-store'
 import { useQuoteStore } from '@/store/quote-store'
 import { ProviderName, QuoteResponseRoute } from '@/types'
@@ -15,6 +18,18 @@ type UseQuote = {
   selectedIndex: number
   setSelectedIndex: (index: number) => void
   error: Error | null
+}
+
+// A memoless route takes THORChain's place and name: it is the one a sender without a wallet can pay. When the
+// rail refuses (amount under its minimum, a coin it does not take now) THORChain's own route stays, and the form
+// asks for a wallet.
+const asThorchain = (routes: QuoteResponseRoute[]): QuoteResponseRoute[] => {
+  const hasMemoless = routes.some(route => (route.providers[0] as string) === MEMOLESS_PROVIDER)
+  if (!hasMemoless) return [...routes]
+
+  return routes
+    .filter(route => route.providers[0] !== ProviderName.THORCHAIN)
+    .map(route => ((route.providers[0] as string) === MEMOLESS_PROVIDER ? { ...route, providers: [ProviderName.THORCHAIN] } : route))
 }
 
 export const useQuote = (): UseQuote => {
@@ -30,7 +45,21 @@ export const useQuote = (): UseQuote => {
   if (appProviders) {
     supportedProviders = supportedProviders.filter(p => appProviders.includes(p))
   }
-  const providers = isLimitSwap ? [ProviderName.THORCHAIN] : supportedProviders
+  // Without a wallet a THORChain swap of a chain's own coin is paid through its memoless rail, which is priced
+  // lower (see MEMOLESS_PROVIDER): quote it too, so the form shows what the confirm screen will.
+  const hasWallet = !!useSelectedAccount()
+  const memoless = useProviders().getProvider(MEMOLESS_PROVIDER)
+  const quoteMemoless =
+    !hasWallet &&
+    !isLimitSwap &&
+    supportedProviders.includes(ProviderName.THORCHAIN) &&
+    !memoless?.suspended &&
+    isMemolessCoin(assetFrom, memoless?.supportedChainIds)
+  const providers = isLimitSwap
+    ? [ProviderName.THORCHAIN]
+    : quoteMemoless
+      ? [...supportedProviders, MEMOLESS_PROVIDER as ProviderName]
+      : supportedProviders
 
   const queryKey = [
     'quote',
@@ -67,7 +96,7 @@ export const useQuote = (): UseQuote => {
         signal
       ).then(routes => {
         resetSelectedIndex()
-        return [...routes].sort((a, b) => {
+        return asThorchain(routes).sort((a, b) => {
           const bAmount = new USwapNumber(b.expectedBuyAmount)
           const aAmount = new USwapNumber(a.expectedBuyAmount)
           return bAmount.gt(aAmount) ? 1 : bAmount.lt(aAmount) ? -1 : 0

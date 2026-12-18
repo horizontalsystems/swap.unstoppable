@@ -46,6 +46,8 @@
       "errorSubmitting": "خطأ في إرسال المعاملة",
       "submittingTransaction": "بنبعت المعاملة",
       "transactionSubmitted": "اتبعتت المعاملة",
+      "quoteExpired": "عرض السعر انتهى. راجع العرض الجديد وأكّد تاني.",
+      "priceChanged": "السعر اتغيّر. راجع العرض الجديد وأكّد تاني.",
       "zecUnifiedDeposit": "عنوان الإيداع للأمر ده عنوان Zcash موحّد (u1…) والمحفظة المتوصّلة مش هتقدر تبعت له. استخدم التبديل الفوري وادفع الإيداع من محفظة بتدعم العناوين الموحّدة."
     },
     "confirm": {
@@ -166,11 +168,10 @@
       "sendDescription": "ابعت بالظبط {amount} {ticker} للعنوان اللي تحت من محفظة ذاتية الوصاية.",
       "destinationTag": "وسم الوجهة",
       "memo": "المذكرة",
+      "memoText": "memo (النوع: Text)",
+      "memoId": "memo (النوع: ID)",
       "confirming": "بنأكّد",
       "confirm": "أكّد",
-      "errMemoMissing": "المذكرة ناقصة",
-      "errCalcAmount": "فشل حساب المبلغ المقترح",
-      "errPreflight": "فشل طلب التحقّق المسبق",
       "errDepositUnavailable": "تفاصيل الإيداع مش متاحة. حاول تاني."
     },
     "error": {
@@ -191,6 +192,42 @@
       "invalidPrice": "سعر مش صالح",
       "missingConfig": "إعداد ناقص في محوّل الإدخال",
       "insufficientLiquidity": "سيولة على السلسلة مش كفاية لواحد من الأصول الأساسية. جرّب تزوّد تحمّل الانزلاق السعري."
+    },
+    "tabs": {
+      "swap": "تبديل",
+      "private": "خاص",
+      "split": "تقسيم",
+      "send": "إرسال",
+      "splitHint": "إيداع واحد بيتدفع لعنوانين",
+      "sendHint": "لعنوان تاني، بشكل خاص",
+      "unavailable": "الميزة دي مش متاحة دلوقتي. جرّب تاني بعدين."
+    },
+    "privateSend": {
+      "send": "إرسال",
+      "recipientGets": "المستلم هيستلم",
+      "button": "ابعت بشكل خاص",
+      "fee": "رسوم الخدمة",
+      "titleAddresses": "اكتب العناوين",
+      "titleConfirm": "أكّد الإرسال الخاص",
+      "recipientAddress": "اكتب عنوان المستلم:",
+      "refundAddress": "اكتب عنوان الاسترداد:"
+    },
+    "split": {
+      "sell": "بيع",
+      "buy": "شراء",
+      "button": "تقسيم",
+      "share": "نصيب العنوان الأول",
+      "address": "العنوان {number}",
+      "addressShare": "اكتب العنوان {number} ({percent}%):",
+      "titleAddresses": "اكتب العناوين",
+      "titleConfirm": "أكّد المبادلة المقسّمة",
+      "refundAddress": "اكتب عنوان الاسترداد:"
+    },
+    "deposit": {
+      "serviceFee": "رسوم الخدمة",
+      "providerFee": "رسوم المزوّد",
+      "rate": "السعر",
+      "rateFloating": "عائم (تقديري)"
     }
   },
   "send": {
@@ -271,12 +308,15 @@
     "yesterday": "إمبارح",
     "onlyCreatorModify": "مُنشئ التبديل الأصلي بس اللي يقدر يعدّل",
     "showQr": "اعرض QR",
+    "depositDetails": "تفاصيل الإيداع",
     "modify": "عدّل",
     "cancelOrder": "ألغِ الأمر",
     "remaining": "فاضل {time}",
     "loading": "بنحمّل",
+    "notFound": "مش موجود",
     "status": {
       "not_started": "الإيداع قيد الانتظار",
+      "signed": "مستني التأكيد",
       "pending": "قيد الانتظار",
       "swapping": "بنبدّل",
       "action_required": "مطلوب إجراء",

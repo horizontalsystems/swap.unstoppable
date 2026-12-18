@@ -46,6 +46,8 @@
       "errorSubmitting": "Fehler beim Senden der Transaktion",
       "submittingTransaction": "Transaktion wird gesendet",
       "transactionSubmitted": "Transaktion gesendet",
+      "quoteExpired": "Das Angebot ist abgelaufen. Prüfe das aktualisierte Angebot und bestätige erneut.",
+      "priceChanged": "Der Preis hat sich geändert. Prüfe das aktualisierte Angebot und bestätige erneut.",
       "zecUnifiedDeposit": "Die Einzahlungsadresse dieser Order ist eine Unified-Zcash-Adresse (u1…), an die die verbundene Wallet nicht senden kann. Nutze den Instant-Swap und sende die Einzahlung von einer Wallet, die Unified-Adressen unterstützt."
     },
     "confirm": {
@@ -166,11 +168,10 @@
       "sendDescription": "Sende genau {amount} {ticker} an die unten stehende Adresse von einer selbstverwahrenden Wallet.",
       "destinationTag": "Ziel-Tag",
       "memo": "Memo",
+      "memoText": "memo (Typ: Text)",
+      "memoId": "memo (Typ: ID)",
       "confirming": "Wird bestätigt",
       "confirm": "Bestätigen",
-      "errMemoMissing": "Memo fehlt",
-      "errCalcAmount": "Vorgeschlagener Betrag konnte nicht berechnet werden",
-      "errPreflight": "Preflight-Anfrage fehlgeschlagen",
       "errDepositUnavailable": "Einzahlungsdetails sind nicht verfügbar. Bitte versuche es erneut."
     },
     "error": {
@@ -191,6 +192,42 @@
       "invalidPrice": "Ungültiger Preis",
       "missingConfig": "Fehlende Konfiguration im Eingangs-Adapter",
       "insufficientLiquidity": "Unzureichende On-Chain-Liquidität für eines der zugrunde liegenden Assets. Versuche, die Slippage-Toleranz zu erhöhen."
+    },
+    "tabs": {
+      "swap": "Swap",
+      "private": "Privat",
+      "split": "Aufteilen",
+      "send": "Senden",
+      "splitHint": "Eine Einzahlung, ausgezahlt an zwei Adressen",
+      "sendHint": "An eine andere Adresse, privat",
+      "unavailable": "Diese Funktion ist vorübergehend nicht verfügbar. Bitte versuche es später erneut."
+    },
+    "privateSend": {
+      "send": "Senden",
+      "recipientGets": "Empfänger erhält",
+      "button": "Privat senden",
+      "fee": "Servicegebühr",
+      "titleAddresses": "Adressen eingeben",
+      "titleConfirm": "Private Sendung bestätigen",
+      "recipientAddress": "Empfängeradresse eingeben:",
+      "refundAddress": "Rückerstattungsadresse eingeben:"
+    },
+    "split": {
+      "sell": "Verkaufen",
+      "buy": "Kaufen",
+      "button": "Aufteilen",
+      "share": "Anteil der ersten Adresse",
+      "address": "Adresse {number}",
+      "addressShare": "Adresse {number} eingeben ({percent} %):",
+      "titleAddresses": "Adressen eingeben",
+      "titleConfirm": "Split-Swap bestätigen",
+      "refundAddress": "Rückerstattungsadresse eingeben:"
+    },
+    "deposit": {
+      "serviceFee": "Servicegebühr",
+      "providerFee": "Anbietergebühr",
+      "rate": "Kurs",
+      "rateFloating": "Variabel (Schätzung)"
     }
   },
   "send": {
@@ -271,12 +308,15 @@
     "yesterday": "Gestern",
     "onlyCreatorModify": "Nur der ursprüngliche Ersteller des Swaps kann ihn ändern",
     "showQr": "QR anzeigen",
+    "depositDetails": "Einzahlungsdetails",
     "modify": "Ändern",
     "cancelOrder": "Order stornieren",
     "remaining": "{time} verbleibend",
     "loading": "wird geladen",
+    "notFound": "Nicht gefunden",
     "status": {
       "not_started": "Einzahlung ausstehend",
+      "signed": "Warten auf Bestätigung",
       "pending": "Ausstehend",
       "swapping": "Swap läuft",
       "action_required": "Aktion erforderlich",

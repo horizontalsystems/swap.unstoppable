@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { RefetchOptions } from '@tanstack/react-query'
 import { Tooltip } from '@/components/tooltip'
-import { QuoteResponseRoute } from '@/types'
 
 const QUOTE_EXPIRATION_MS = 60000
 
 interface SwapQuoteTimerProps {
-  quote?: QuoteResponseRoute | undefined
+  // only its presence matters: any route (a split's too) restarts the countdown
+  quote?: object
   refetch: (options?: RefetchOptions) => void
   isLoading: boolean
 }

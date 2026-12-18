@@ -46,6 +46,8 @@
       "errorSubmitting": "Lỗi gửi giao dịch",
       "submittingTransaction": "Đang gửi giao dịch",
       "transactionSubmitted": "Đã gửi giao dịch",
+      "quoteExpired": "Báo giá đã hết hạn. Hãy xem báo giá mới và xác nhận lại.",
+      "priceChanged": "Giá đã thay đổi. Hãy xem báo giá mới và xác nhận lại.",
       "zecUnifiedDeposit": "Địa chỉ nạp của lệnh này là địa chỉ Zcash hợp nhất (u1…) mà ví đang kết nối không thể gửi tới. Hãy dùng hoán đổi tức thì và thanh toán khoản nạp từ ví hỗ trợ địa chỉ hợp nhất."
     },
     "confirm": {
@@ -166,11 +168,10 @@
       "sendDescription": "Gửi chính xác {amount} {ticker} đến địa chỉ bên dưới từ ví tự giám hộ.",
       "destinationTag": "thẻ đích",
       "memo": "memo",
+      "memoText": "memo (loại: Text)",
+      "memoId": "memo (loại: ID)",
       "confirming": "Đang xác nhận",
       "confirm": "Xác nhận",
-      "errMemoMissing": "Thiếu memo",
-      "errCalcAmount": "Không thể tính số lượng đề xuất",
-      "errPreflight": "Không thể thực hiện yêu cầu kiểm tra trước",
       "errDepositUnavailable": "Không có thông tin nạp tiền. Vui lòng thử lại."
     },
     "error": {
@@ -191,6 +192,42 @@
       "invalidPrice": "Giá không hợp lệ",
       "missingConfig": "Thiếu cấu hình trong Entry Adapter",
       "insufficientLiquidity": "Thanh khoản on-chain không đủ cho một trong các tài sản cơ sở. Hãy thử tăng mức trượt giá."
+    },
+    "tabs": {
+      "swap": "Hoán đổi",
+      "private": "Riêng tư",
+      "split": "Chia",
+      "send": "Gửi",
+      "splitHint": "Một khoản nạp, trả về hai địa chỉ",
+      "sendHint": "Đến địa chỉ khác, một cách riêng tư",
+      "unavailable": "Tính năng này tạm thời không khả dụng. Vui lòng thử lại sau."
+    },
+    "privateSend": {
+      "send": "Gửi",
+      "recipientGets": "Người nhận được",
+      "button": "Gửi riêng tư",
+      "fee": "Phí dịch vụ",
+      "titleAddresses": "Nhập địa chỉ",
+      "titleConfirm": "Xác nhận gửi riêng tư",
+      "recipientAddress": "Nhập địa chỉ người nhận:",
+      "refundAddress": "Nhập địa chỉ hoàn tiền:"
+    },
+    "split": {
+      "sell": "Bán",
+      "buy": "Mua",
+      "button": "Chia",
+      "share": "Phần của địa chỉ thứ nhất",
+      "address": "Địa chỉ {number}",
+      "addressShare": "Nhập địa chỉ {number} ({percent}%):",
+      "titleAddresses": "Nhập địa chỉ",
+      "titleConfirm": "Xác nhận swap chia",
+      "refundAddress": "Nhập địa chỉ hoàn tiền:"
+    },
+    "deposit": {
+      "serviceFee": "Phí dịch vụ",
+      "providerFee": "Phí nhà cung cấp",
+      "rate": "Tỷ giá",
+      "rateFloating": "Thả nổi (ước tính)"
     }
   },
   "send": {
@@ -271,12 +308,15 @@
     "yesterday": "Hôm qua",
     "onlyCreatorModify": "Chỉ người tạo hoán đổi ban đầu mới có thể sửa",
     "showQr": "Hiển thị QR",
+    "depositDetails": "Chi tiết khoản nạp",
     "modify": "Sửa",
     "cancelOrder": "Hủy lệnh",
     "remaining": "còn lại {time}",
     "loading": "đang tải",
+    "notFound": "Không tìm thấy",
     "status": {
       "not_started": "Chờ nạp tiền",
+      "signed": "Đang chờ xác nhận",
       "pending": "Đang chờ",
       "swapping": "Đang hoán đổi",
       "action_required": "Cần thao tác",
