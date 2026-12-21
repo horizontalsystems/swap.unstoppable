@@ -5,6 +5,7 @@ import { AmlCheckResponse, CommitResponse, Provider, ProviderName, QuoteResponse
 import { SplitOutputRequest } from '@/lib/swap-modes'
 import { normalizeThorBankDenom } from '@/lib/swap-helpers'
 import { toAggregatorIdentifier } from '@/lib/robinhood/asset-list'
+import { providerErrorMessage } from '@/lib/errors'
 
 const uSwap = axios.create({
   baseURL: process.env.NEXT_PUBLIC_USWAP_API_URL,
@@ -354,7 +355,7 @@ export const getSplitRate = async (json: SplitRequest & { providers: string[] },
     const routes: SplitRoute[] = res.data.routes ?? []
     // every provider declined: the reason (e.g. a share below the minimum) arrives only as its error text
     const declined = res.data.providerErrors?.[0]
-    if (!routes.length && declined) throw new Error(declined.message || declined.error)
+    if (!routes.length && declined) throw new Error(providerErrorMessage(declined.message || declined.error, declined.provider))
     return routes
   })
 }
@@ -384,6 +385,8 @@ export const parseApiError = (error: unknown): Error => {
     const data = error.response?.data
     const providerError = data?.providerErrors?.[0]
     const message = providerError?.message || providerError?.error || data?.error || data?.message
+    // a single provider's refusal (preview, commit) names it beside the message
+    if (typeof message === 'string' && message) return new Error(providerErrorMessage(message, providerError?.provider ?? data?.provider))
     if (message) return new Error(message)
   }
 
