@@ -5,6 +5,7 @@ import { AmlCheckResponse, CommitResponse, Provider, ProviderName, QuoteResponse
 import { SplitOutputRequest } from '@/lib/swap-modes'
 import { normalizeThorBankDenom } from '@/lib/swap-helpers'
 import { toAggregatorIdentifier } from '@/lib/robinhood/asset-list'
+import { providerErrorMessage } from '@/lib/errors'
 
 const uSwap = axios.create({
   baseURL: process.env.NEXT_PUBLIC_USWAP_API_URL,
@@ -12,6 +13,29 @@ const uSwap = axios.create({
     'x-api-key': process.env.NEXT_PUBLIC_USWAP_API_KEY
   }
 })
+
+// One id per swap screen, sent on its rate, preview and commit calls, so support can see the quotes a user
+// compared next to the swap they made. Replaced once a swap is committed; the committed swap keeps its own
+// for the calls that follow it (signed, track). Other calls (balances, address checks, token lists) carry
+// none: the server keeps a session's requests whole, addresses included.
+// Browser only: a server render must not share one id between users.
+const newSessionId = () => (typeof window !== 'undefined' && typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : undefined)
+let sessionId = newSessionId()
+const swapSessions = new Map<string, string>()
+const SESSION_HEADER = 'x-session-id'
+const SESSION_PATHS = /^\/(split\/)?(rate|preview|commit)$/
+
+uSwap.interceptors.request.use(config => {
+  if (sessionId && SESSION_PATHS.test(config.url ?? '') && !config.headers.has(SESSION_HEADER)) config.headers.set(SESSION_HEADER, sessionId)
+  return config
+})
+
+// the session a swap (uuid or splitUuid) was committed in, while this page remembers it; a swap committed
+// elsewhere (before a reload, in another tab) is tracked without one rather than under this screen's
+const sessionOf = (id: string) => {
+  const session = swapSessions.get(id)
+  return session ? { headers: { [SESSION_HEADER]: session } } : undefined
+}
 
 const thornode = axios.create({ baseURL: 'https://gateway.liquify.com/chain/thorchain_api' })
 const mayaMidgard = axios.create({ baseURL: 'https://midgard.mayachain.info' })
@@ -249,7 +273,17 @@ const COMMIT_RETRY_DELAY = 1500
 const commitPreview = async <T>(endpoint: '/commit' | '/split/commit', previewToken: string, inboundTxHash?: string): Promise<T> => {
   for (let attempt = 1; ; attempt++) {
     try {
-      return await uSwap.post(endpoint, { previewToken, inboundTxHash }).then(res => res.data as T)
+      const session = sessionId
+      const data = await uSwap
+        .post(endpoint, { previewToken, inboundTxHash }, session ? { headers: { [SESSION_HEADER]: session } } : undefined)
+        .then(res => res.data)
+      const id: string | undefined = data?.splitUuid ?? data?.uuid
+      // a resent token replays the first answer: that swap keeps the session it was first committed in
+      if (id && swapSessions.has(id)) return data as T
+      if (session && id) swapSessions.set(id, session)
+      // the next swap starts a new session, unless another commit already did
+      if (sessionId === session) sessionId = newSessionId()
+      return data as T
     } catch (error) {
       const response = error instanceof AxiosError ? error.response : undefined
       const status = response?.data?.status
@@ -287,17 +321,17 @@ export const commitRoute = async (route: QuoteResponseRoute): Promise<QuoteRespo
 
 // reports the inbound tx hash; a different hash for the same uuid replaces the old one (speed-up / fee bump)
 export const reportSigned = async (data: { uuid: string; inboundTxHash: string }) => {
-  return uSwap.post('/signed', data).then(res => res.data)
+  return uSwap.post('/signed', data, sessionOf(data.uuid)).then(res => res.data)
 }
 
 export const getTrack = async (data: { uuid: string; inboundTxHash?: string }): Promise<TrackResponse> => {
-  return uSwap.post('/track', data).then(res => res.data)
+  return uSwap.post('/track', data, sessionOf(data.uuid)).then(res => res.data)
 }
 
 // a split swap (one deposit, several outputs) as ONE swap in the /track shape: one deposit leg, then each
 // output's legs tagged meta.outputIndex; the status is the least-finished output's
 export const getSplitTrack = async (data: { splitUuid: string; inboundTxHash?: string }): Promise<TrackResponse> => {
-  return uSwap.post('/split/track', data).then(res => res.data)
+  return uSwap.post('/split/track', data, sessionOf(data.splitUuid)).then(res => res.data)
 }
 
 export interface SplitRequest {
@@ -321,7 +355,7 @@ export const getSplitRate = async (json: SplitRequest & { providers: string[] },
     const routes: SplitRoute[] = res.data.routes ?? []
     // every provider declined: the reason (e.g. a share below the minimum) arrives only as its error text
     const declined = res.data.providerErrors?.[0]
-    if (!routes.length && declined) throw new Error(declined.message || declined.error)
+    if (!routes.length && declined) throw new Error(providerErrorMessage(declined.message || declined.error, declined.provider))
     return routes
   })
 }
@@ -351,6 +385,8 @@ export const parseApiError = (error: unknown): Error => {
     const data = error.response?.data
     const providerError = data?.providerErrors?.[0]
     const message = providerError?.message || providerError?.error || data?.error || data?.message
+    // a single provider's refusal (preview, commit) names it beside the message
+    if (typeof message === 'string' && message) return new Error(providerErrorMessage(message, providerError?.provider ?? data?.provider))
     if (message) return new Error(message)
   }
 

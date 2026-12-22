@@ -52,3 +52,20 @@ export const translateError = (message: string): TranslatedError => {
 
   return { text: message }
 }
+
+const normalize = (name: string) => name.replace(/[^a-z0-9]/gi, '').toUpperCase()
+
+// A provider's refusal comes back with the provider's name in front ("Swapuz: deposit is above the maximum
+// 0.33"). The user is not choosing between providers at that point, so the name is dropped and the sentence
+// starts with a capital. Only a prefix that names the refusing provider is removed; any other text before a
+// colon is part of the message.
+export const providerErrorMessage = (message: string, provider?: string): string => {
+  const match = /^([^:]{2,40}):\s+(\S.*)$/s.exec(message)
+  if (!match || !provider) return message
+
+  const prefix = normalize(match[1])
+  const id = normalize(provider)
+  if (!prefix || !(id.startsWith(prefix) || prefix.startsWith(id))) return message
+
+  return match[2].charAt(0).toUpperCase() + match[2].slice(1)
+}
